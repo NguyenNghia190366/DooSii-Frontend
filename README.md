@@ -1,4 +1,4 @@
-# React + Vite
+# DooSii-Frontend
 
 Đã nối [khôi phục mật khẩu](docs/password-recovery.md): `/forgot-password`, OTP, đặt lại mật khẩu qua Axios. Gửi mail thật cần cấu hình SMTP cho BE; môi trường Development chưa cấu hình sẽ ghi OTP ra console.
 
