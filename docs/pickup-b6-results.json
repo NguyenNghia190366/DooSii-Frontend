@@ -1,0 +1,658 @@
+{
+  "Date": "2026-11-10",
+  "Environment": "Isolated SQL Server databases; synthetic PayOS and payout HTTP; no real money",
+  "NewSuite": {
+    "Passed": 122,
+    "Checks": [
+      {
+        "Group": "schema",
+        "Name": "Model matches migration",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=0: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=1: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=2: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=3: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=4: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=5: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=6: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=7: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=8: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=9: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=10: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=False, round=11: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=0: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=1: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=2: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=3: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=4: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=5: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=6: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=7: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=8: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=9: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=10: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "deposit=True, round=11: exactly one success",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Exclusive matching product owner",
+        "Passed": true
+      },
+      {
+        "Group": "product-races",
+        "Name": "Cleanup releases fee exactly once",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: PICKUP rejects stale COD",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: PICKUP rejects stale PAYOS",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: COD rejects stale PICKUP",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: COD rejects stale PAYOS",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: PAYOS rejects stale PICKUP",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=False: PAYOS rejects stale COD",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: PICKUP rejects stale COD",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: PICKUP rejects stale PAYOS",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: COD rejects stale PICKUP",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: COD rejects stale PAYOS",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: PAYOS rejects stale PICKUP",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "deposit=True: PAYOS rejects stale COD",
+        "Passed": true
+      },
+      {
+        "Group": "existing-owner",
+        "Name": "Original pointer remains unchanged",
+        "Passed": true
+      },
+      {
+        "Group": "policy",
+        "Name": "Policy change preserves existing free reservation and ownership",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Six different products compete for last fee: one success",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "No overspend",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "fee-races",
+        "Name": "Every losing/cleaned item available",
+        "Passed": true
+      },
+      {
+        "Group": "expiry",
+        "Name": "Unpaid pickup expires before physical appointment",
+        "Passed": true
+      },
+      {
+        "Group": "expiry",
+        "Name": "Late expired pickup money acknowledged",
+        "Passed": true
+      },
+      {
+        "Group": "expiry",
+        "Name": "Expired pickup receipt cannot steal COD item",
+        "Passed": true
+      },
+      {
+        "Group": "expiry",
+        "Name": "Late online money acknowledged",
+        "Passed": true
+      },
+      {
+        "Group": "expiry",
+        "Name": "Expired online money cannot steal pickup item",
+        "Passed": true
+      },
+      {
+        "Group": "payment",
+        "Name": "Signed deposit applied: b6-success-0",
+        "Passed": true
+      },
+      {
+        "Group": "settlement",
+        "Name": "Price/deposit/cash snapshots",
+        "Passed": true
+      },
+      {
+        "Group": "payment",
+        "Name": "Signed deposit applied: b6-success-1",
+        "Passed": true
+      },
+      {
+        "Group": "settlement",
+        "Name": "Price/deposit/cash snapshots",
+        "Passed": true
+      },
+      {
+        "Group": "payment",
+        "Name": "Signed deposit applied: b6-success-2",
+        "Passed": true
+      },
+      {
+        "Group": "settlement",
+        "Name": "Price/deposit/cash snapshots",
+        "Passed": true
+      },
+      {
+        "Group": "settlement",
+        "Name": "Three mature deposits credit only net 54000",
+        "Passed": true
+      },
+      {
+        "Group": "late-money",
+        "Name": "Concurrent late webhooks acknowledged",
+        "Passed": true
+      },
+      {
+        "Group": "late-money",
+        "Name": "One review receipt, COD retains ownership",
+        "Passed": true
+      },
+      {
+        "Group": "late-money",
+        "Name": "Late money never increases available wallet",
+        "Passed": true
+      },
+      {
+        "Group": "payout",
+        "Name": "Timeout leaves review without claiming refund",
+        "Passed": true
+      },
+      {
+        "Group": "payout",
+        "Name": "Mismatched reconciliation cannot refund receipt",
+        "Passed": true
+      },
+      {
+        "Group": "payout",
+        "Name": "Verified success refunds once using original send",
+        "Passed": true
+      },
+      {
+        "Group": "withdrawal-races",
+        "Name": "One of two 50000 withdrawals succeeds",
+        "Passed": true
+      },
+      {
+        "Group": "withdrawal-races",
+        "Name": "Only 4000 remains available; no cash credited",
+        "Passed": true
+      },
+      {
+        "Group": "invariants",
+        "Name": "Final prepaid balance conserved",
+        "Passed": true
+      },
+      {
+        "Group": "invariants",
+        "Name": "No abandoned product locks",
+        "Passed": true
+      }
+    ],
+    "Winners": {
+      "False:PAYOS": 6,
+      "False:COD": 6,
+      "True:PAYOS": 6,
+      "True:COD": 6
+    }
+  },
+  "RegressionSuites": [
+    {
+      "Name": "PickupDepositChecks",
+      "Passed": 193
+    },
+    {
+      "Name": "PickupFeeChecks",
+      "Passed": 163
+    },
+    {
+      "Name": "BankTransferChecks",
+      "Passed": 50
+    },
+    {
+      "Name": "OnlinePaymentChecks",
+      "Passed": 128
+    },
+    {
+      "Name": "CodFeeTopUpChecks",
+      "Passed": 43
+    }
+  ],
+  "BackendTotal": 699,
+  "FrontendUnitTests": 186,
+  "FrontendLint": "PASS",
+  "FrontendBuild": "PASS, existing chunk size warning",
+  "FrontendSSR": "PASS",
+  "Cleanup": "Temporary databases removed; DoosiiDb retains 1 legacy pickup, 0 deposit intents/receipts/events/refunds",
+  "Limitations": [
+    "No real provider payment or payout",
+    "No full browser acceptance with real accounts",
+    "Race winner distribution depends on scheduling; six controlled ordering cases cover all owner types"
+  ]
+}

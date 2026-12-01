@@ -1,0 +1,411 @@
+{
+  "Passed": 80,
+  "Checks": [
+    {
+      "Group": "schema",
+      "Name": "Model matches migration",
+      "Passed": true
+    },
+    {
+      "Group": "priority",
+      "Name": "Prepaid first",
+      "Passed": true
+    },
+    {
+      "Group": "insufficient",
+      "Name": "Combined 2000 cannot fund 2500",
+      "Passed": true
+    },
+    {
+      "Group": "insufficient",
+      "Name": "Pickup also rejects combined insufficient funds",
+      "Passed": true
+    },
+    {
+      "Group": "insufficient",
+      "Name": "No order, pickup or source lock left",
+      "Passed": true
+    },
+    {
+      "Group": "mixed",
+      "Name": "1000 prepaid plus 1500 earnings",
+      "Passed": true
+    },
+    {
+      "Group": "mixed",
+      "Name": "Withdrawable reduced, combined held exact",
+      "Passed": true
+    },
+    {
+      "Group": "mixed",
+      "Name": "Later topup does not change refund allocation; replay releases once",
+      "Passed": true
+    },
+    {
+      "Group": "earnings-only",
+      "Name": "Pickup funded entirely by earnings",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "Charge does not deduct twice or credit cash",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "Only one charge",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Missing required split blocks spending",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Missing split cannot silently refund prepaid",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Funding write fails atomically: pickup=False",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No partial source or order: pickup=False",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Balance preserved after failure",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Funding write fails atomically: pickup=True",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No partial source or order: pickup=True",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Balance preserved after failure",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Only last 2500 earnings is spendable",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Six sources compete for one earnings fee",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "No negative or shared funds",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "fee-contention",
+      "Name": "Losers leave item available",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Approved payout still reserves money",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 0",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 0",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 1",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 1",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 2",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 2",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 3",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 3",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 4",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 4",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 5",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 5",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 6",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 6",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 7",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 7",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 8",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 8",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 9",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 9",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 10",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 10",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Exactly one success, round 11",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "No overspend, round 11",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal-contention",
+      "Name": "Cleanup restores 50000 exactly",
+      "Passed": true
+    },
+    {
+      "Group": "controlled",
+      "Name": "Existing fee hold prevents full withdrawal",
+      "Passed": true
+    },
+    {
+      "Group": "controlled",
+      "Name": "Existing withdrawal prevents new fee hold",
+      "Passed": true
+    },
+    {
+      "Group": "controlled",
+      "Name": "Existing pickup prevents full withdrawal",
+      "Passed": true
+    },
+    {
+      "Group": "controlled",
+      "Name": "Existing withdrawal prevents pickup",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "COD mixed split fixed at creation",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "Mixed COD charge replay posts once",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "COD cash never enters wallet; earnings charged once",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "Failed delivery still holds earnings until return",
+      "Passed": true
+    },
+    {
+      "Group": "settlement",
+      "Name": "Confirmed return restores earnings exactly once",
+      "Passed": true
+    },
+    {
+      "Group": "PASS",
+      "Name": "Three 2500 fees fit 1000 prepaid plus 8000 earnings",
+      "Passed": true
+    },
+    {
+      "Group": "PASS",
+      "Name": "Personal split consumes prepaid first",
+      "Passed": true
+    },
+    {
+      "Group": "PASS",
+      "Name": "Cancellation restores both personal funds",
+      "Passed": true
+    },
+    {
+      "Group": "PASS",
+      "Name": "No role upgrade or shop required",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Every production HOLD retains its funding",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "No stranded product/PASS locks",
+      "Passed": true
+    }
+  ],
+  "Winners": {
+    "WITHDRAWAL": 12
+  },
+  "Date": "2026-11-18",
+  "BackendTotalIncludingRegressions": 613,
+  "FrontendWalletApiTests": 3
+}

@@ -1,0 +1,634 @@
+{
+  "Date": "2026-11-18",
+  "BackendPassed": 788.0,
+  "FrontendPassed": 190,
+  "Suites": [
+    {
+      "Suite": "Doosii.UnifiedConversionChecks",
+      "Passed": 69,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-UnifiedConversion.log"
+    },
+    {
+      "Suite": "Doosii.UnifiedWalletChecks",
+      "Passed": 65,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-UnifiedWallet.log"
+    },
+    {
+      "Suite": "Doosii.UnifiedFundingChecks",
+      "Passed": 80,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-UnifiedFunding.log"
+    },
+    {
+      "Suite": "Doosii.UnifiedSettlementChecks",
+      "Passed": 94,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-UnifiedSettlement.log"
+    },
+    {
+      "Suite": "Doosii.CodFeeTopUpChecks",
+      "Passed": 43,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-CodFeeTopUp.log"
+    },
+    {
+      "Suite": "Doosii.PassOnlineChecks",
+      "Passed": 140,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-PassOnline.log"
+    },
+    {
+      "Suite": "Doosii.PersonalWalletChecks",
+      "Passed": 36,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-PersonalWallet.log"
+    },
+    {
+      "Suite": "Doosii.BankTransferChecks",
+      "Passed": 50,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-BankTransfer.log"
+    },
+    {
+      "Suite": "Doosii.OnlinePaymentChecks",
+      "Passed": 89,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-OnlinePayment.log"
+    },
+    {
+      "Suite": "Doosii.PickupAcceptanceChecks",
+      "Passed": 122,
+      "BuildWarnings": 0,
+      "BuildErrors": 0,
+      "Log": ".build-part7/unified-b6-PickupAcceptance.log"
+    }
+  ],
+  "Conversion": {
+    "Passed": 69,
+    "BeforeHash": "05DBB5B6EC79CB7E314292D6CD9C3D9D2F90A35FDD2DC174D9EFF3367EA1E774",
+    "AfterHash": "05DBB5B6EC79CB7E314292D6CD9C3D9D2F90A35FDD2DC174D9EFF3367EA1E774",
+    "Checks": [
+      {
+        "Group": "schema",
+        "Name": "Model matches migration",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Paid online order seeded with signed synthetic webhook",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "before conversion: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "before conversion: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "before conversion: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Legacy schema preserves all original business fields",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Upgrade preserves orders/items/locks/pickups/escrow/withdrawals and legacy ledger byte for byte",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Upgrade preserves both available balances and existing holds",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "after conversion: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "after conversion: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "after conversion: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "PASS legacy holds keep personal identity and prepaid split",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "PASS legacy cancellation/collection settle once and conserve prepaid money",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "PASS terminal orders release their own legacy post locks",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Paid order remains paid, pending withdrawal resolves normally",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Pre-conversion webhook replay accepted",
+        "Passed": true
+      },
+      {
+        "Group": "conversion",
+        "Name": "Pre-conversion online receipt/escrow stay single",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "legacy orders settled: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "legacy orders settled: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "legacy orders settled: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "TOP_UP: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "TOP_UP: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP released: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP released: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP released: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "TOP_UP: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "TOP_UP: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP charged: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP charged: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "TOP_UP charged: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "EARNINGS: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "EARNINGS: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS released: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS released: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS released: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "EARNINGS: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "EARNINGS: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS charged: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS charged: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "EARNINGS charged: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "MIXED: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "MIXED: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED released: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED released: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED released: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "MIXED: exact source split",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED held: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "sources",
+        "Name": "MIXED: terminal changes total available by commission only",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED charged: prepaid available + held + consumed = net topups",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED charged: earnings available + held + consumed + withdrawals = seeded mature sales",
+        "Passed": true
+      },
+      {
+        "Group": "conservation",
+        "Name": "MIXED charged: allocations and terminal links valid",
+        "Passed": true
+      },
+      {
+        "Group": "final",
+        "Name": "No active fee HOLD or pending withdrawal stranded",
+        "Passed": true
+      }
+    ],
+    "Snapshots": [
+      {
+        "Stage": "before conversion",
+        "AvailableBalance": 100000.0,
+        "TopUpAvailableBalance": 37500,
+        "FeeHeldBalance": 12500,
+        "TopUpFeeHeldBalance": 12500,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 50000.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 0,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "after conversion",
+        "AvailableBalance": 100000.0,
+        "TopUpAvailableBalance": 37500,
+        "FeeHeldBalance": 12500,
+        "TopUpFeeHeldBalance": 12500,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 50000.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 0,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "legacy orders settled",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 45000,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 5000,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "TOP_UP held",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 42500,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 2500,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 5000,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "TOP_UP released",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 45000,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 5000,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "TOP_UP held",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 42500,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 2500,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 5000,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "TOP_UP charged",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 42500,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 50000,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "EARNINGS held",
+        "AvailableBalance": 147500.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 2500,
+        "Withdrawals": 0.0,
+        "NetTopUp": 7500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "EARNINGS released",
+        "AvailableBalance": 150000.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 7500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "EARNINGS held",
+        "AvailableBalance": 147500.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 2500,
+        "Withdrawals": 0.0,
+        "NetTopUp": 7500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 0,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "EARNINGS charged",
+        "AvailableBalance": 147500.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 7500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 2500,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "MIXED held",
+        "AvailableBalance": 146000.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 1000,
+        "EarningsFeeHeldBalance": 1500,
+        "Withdrawals": 0.0,
+        "NetTopUp": 8500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 2500,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "MIXED released",
+        "AvailableBalance": 147500.0,
+        "TopUpAvailableBalance": 1000,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 8500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 2500,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "MIXED held",
+        "AvailableBalance": 146000.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 2500,
+        "TopUpFeeHeldBalance": 1000,
+        "EarningsFeeHeldBalance": 1500,
+        "Withdrawals": 0.0,
+        "NetTopUp": 8500,
+        "ChargedTopUp": 7500,
+        "ChargedEarnings": 2500,
+        "TotalRevenue": 150000.0
+      },
+      {
+        "Stage": "MIXED charged",
+        "AvailableBalance": 146000.0,
+        "TopUpAvailableBalance": 0,
+        "FeeHeldBalance": 0,
+        "TopUpFeeHeldBalance": 0,
+        "EarningsFeeHeldBalance": 0,
+        "Withdrawals": 0.0,
+        "NetTopUp": 8500,
+        "ChargedTopUp": 8500,
+        "ChargedEarnings": 4000,
+        "TotalRevenue": 150000.0
+      }
+    ]
+  },
+  "LocalAudit": {
+    "IntegrityIssues": 0,
+    "BeforeHash": "643C5CEC9D2F67A56D9EE7D0CD432B90F38C4DFB956088382D5A32B4635264B3",
+    "AfterHash": "643C5CEC9D2F67A56D9EE7D0CD432B90F38C4DFB956088382D5A32B4635264B3",
+    "Equal": true
+  },
+  "Providers": "Synthetic only; no real bank transfer",
+  "Deployment": "Local rehearsal and read-only current DB audit; no production deployment"
+}

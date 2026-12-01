@@ -1,0 +1,34 @@
+import { createServer } from 'vite';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import assert from 'node:assert/strict';
+const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+try {
+  const { default: Page, WalletSummary, WalletContent } = await vite.ssrLoadModule('/src/pages/Wallet.jsx');
+  const { default: Activity } = await vite.ssrLoadModule('/src/components/WalletActivity.jsx');
+  const { default: Withdrawal } = await vite.ssrLoadModule('/src/components/WithdrawalForm.jsx');
+  const store = (await vite.ssrLoadModule('/src/store/useStore.js')).default;
+  const initial = store.getInitialState();
+  const render = element => renderToString(React.createElement(MemoryRouter, null, element));
+  initial.currentUser = { id: 1, role: 'CasualUser' }; store.setState({ currentUser: initial.currentUser });
+  assert.match(render(React.createElement(Page)), /Cần CCCD được duyệt/);
+  initial.currentUser = { id: 2, role: 'Shopper' }; store.setState({ currentUser: initial.currentUser });
+  const page = render(React.createElement(Page));
+  for (const text of ['Ví DooSii', 'Nạp tiền PayOS', 'Rút về ngân hàng', 'Lịch sử giao dịch chung', 'Tiến trình rút tiền']) assert.ok(page.includes(text), text);
+  assert.ok(!page.includes('href="/cod-fee-wallet"'));
+  assert.match(render(React.createElement(WalletContent, { personal: true })), /tên chủ tài khoản trùng họ tên CCCD/);
+  const wallet = { availableBalance: 100000, feeSpendableBalance: 120000, topUpAvailableBalance: 20000, feeHeldBalance: 2500, topUpFeeHeldBalance: 1000, earningsFeeHeldBalance: 1500, pendingWithdrawalAmount: 0, pendingReleaseBalance: 18000, escrowHoldingBalance: 30000, requiresReconciliation: false, canWithdraw: true };
+  const summary = render(React.createElement(WalletSummary, { wallet }));
+  for (const text of ['Có thể rút', 'Có thể trả phí', '100.000', '120.000', '20.000', '1.500', 'không cộng lại']) assert.ok(summary.includes(text), text);
+  const data = { page: 1, pageSize: 20, totalCount: 21, items: [{ id: 'FEE-1', type: 'FEE_CHARGE', amount: 2500, source: 'MIXED', topUpAmount: 1000, earningsAmount: 1500, orderId: 8, status: 'POSTED', description: '<script>TEST</script>', createdAt: '2026-11-18T00:00:00Z' }] };
+  const history = render(React.createElement(Activity, { data, onPage() {} }));
+  for (const text of ['Hai nguồn tiền', 'Tiền nạp', 'Tiền bán hàng', '1.000', '1.500', '/orders/8', '&lt;script&gt;', 'không trừ số dư khả dụng lần nữa']) assert.ok(history.includes(text), text);
+  assert.equal((history.match(/disabled=""/g) || []).length, 1);
+  assert.match(render(React.createElement(Activity, { data: { ...data, items: [{ ...data.items[0], source: 'UNKNOWN' }] }, onPage() {} })), /Nguồn cần đối soát/);
+  assert.match(render(React.createElement(Activity, { data: { ...data, page: 2, items: [] }, onPage() {} })), /Trang trước/);
+  const blocked = render(React.createElement(Withdrawal, { personal: true, wallet: { ...wallet, requiresReconciliation: true, canWithdraw: false }, history: [], onChanged() {} }));
+  assert.ok(blocked.includes('disabled=""') && blocked.includes('CCCD'));
+  assert.match(render(React.createElement(WalletSummary, { wallet: { ...wallet, topUpAvailableBalance: -1000, topUpDeficitAmount: 1000, requiresReconciliation: true } })), /Ví cần đối soát/);
+  console.log('PASS unified wallet roles, shared summary, topup/withdrawal, source breakdown, escaped paginated history and reconciliation; SSR.');
+} finally { await vite.close(); }

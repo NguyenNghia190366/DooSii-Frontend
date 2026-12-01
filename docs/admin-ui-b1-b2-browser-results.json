@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-23",
+  "environment": "API mock, synthetic read-only preview; no backend writes",
+  "checks": [
+    "PASS: bộ lọc; breadcrumb chi tiết; giữ mục cha; tải/lỗi/rỗng riêng; thử lại",
+    "PASS: phân trang, đổi bộ lọc về trang 1, ba mục menu mới",
+    "PASS: menu mobile mở/đóng, đủ 12 mục, Escape trả focus và tự đóng khi chọn trang"
+  ],
+  "responsive": [
+    {
+      "menu": "none",
+      "scroll": 345,
+      "tableScroll": 760,
+      "tableWidth": 311,
+      "viewport": 360
+    },
+    {
+      "menu": "none",
+      "scroll": 375,
+      "tableScroll": 760,
+      "tableWidth": 342,
+      "viewport": 390
+    },
+    {
+      "menu": "grid",
+      "scroll": 768,
+      "tableScroll": 760,
+      "tableWidth": 513,
+      "viewport": 768
+    },
+    {
+      "menu": "grid",
+      "scroll": 1366,
+      "tableScroll": 1065,
+      "tableWidth": 1065,
+      "viewport": 1366
+    },
+    {
+      "menu": "grid",
+      "scroll": 1920,
+      "tableScroll": 1408,
+      "tableWidth": 1408,
+      "viewport": 1920
+    }
+  ]
+}

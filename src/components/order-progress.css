@@ -1,0 +1,18 @@
+.order-progress { border: 1px solid #b9c8c8; border-radius: 14px; background: #fcfaf4; padding: clamp(20px, 3vw, 28px); color: #173d50; }
+.order-progress-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.order-progress-heading h2 { margin: 3px 0 0; font: 700 clamp(22px, 2vw, 27px)/1.2 'Noto Serif', Georgia, serif; }
+.order-progress-eyebrow { color: #697f83; font-size: 10px; letter-spacing: .14em; font-weight: 700; }
+.order-progress-status { border-radius: 999px; background: #e8f3ef; color: #286d68; padding: 6px 11px; font-size: 12px; font-weight: 700; }
+.order-progress-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.order-progress-step { position: relative; min-width: 0; display: flex; gap: 12px; border-radius: 10px; padding: 16px; border: 1px solid #d9dedd; background: #f2f3f1; color: #647274; }
+.order-progress-step.is-complete { border-color: #a4d2c9; background: #edf8f4; color: #205d5c; }
+.order-progress-marker { position: relative; display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid #c4cfcd; border-radius: 50%; background: #fcfaf4; }
+.is-complete .order-progress-marker { border-color: #79b9aa; background: #d6efe7; }
+.order-progress-marker span { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #277e73; color: white; border: 2px solid #edf8f4; }
+.order-progress-body { min-width: 0; flex: 1; }
+.order-progress-number { font-size: 10px; letter-spacing: .08em; font-weight: 700; opacity: .7; }
+.order-progress-body h3 { margin: 3px 0 8px; font-size: 14px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.order-progress-state, .order-progress-body time { display: block; font-size: 12px; line-height: 1.45; }
+.order-progress-body time { margin-top: 3px; opacity: .8; }
+.order-progress-exception { margin-top: 16px; padding: 10px 12px; border-radius: 8px; background: #f9eedb; color: #80521e; font-size: 13px; }
+@media (max-width: 640px) { .order-progress-heading { flex-wrap: wrap; } .order-progress-steps { grid-template-columns: 1fr; } .order-progress-step { padding: 14px; } }

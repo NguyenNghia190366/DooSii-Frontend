@@ -1,0 +1,86 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Doosii.DAL.Data;
+using Doosii.DAL.Models;
+
+var config = JsonDocument.Parse(await File.ReadAllTextAsync("../BE/Doosii.API/appsettings.json"));
+var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(config.RootElement.GetProperty("ConnectionStrings").GetProperty("DefaultConnection").GetString()).Options;
+await using var db = new AppDbContext(options);
+using var http = new HttpClient { BaseAddress = new Uri("http://localhost:5173/api/"), Timeout = TimeSpan.FromSeconds(45) };
+var stamp = Guid.NewGuid().ToString("N");
+var password = "ShopSmoke123!";
+var users = new[] { "Admin", "CasualUser", "CasualUser" }.Select((role, i) => new User { Email = $"shop-smoke-{stamp}-{i}@example.com", FullName = "Shop smoke test", PasswordHash = BCrypt.Net.BCrypt.HashPassword(password), Role = role }).ToArray();
+var checks = 0;
+void Check(bool condition, string label) { if (!condition) throw new Exception("FAIL: " + label); checks++; Console.WriteLine("PASS: " + label); }
+async Task<JsonElement> Call(HttpMethod method, string path, object? body, string? token, int status = 200) {
+  using var request = new HttpRequestMessage(method, path);
+  if (body != null) request.Content = JsonContent.Create(body);
+  if (token != null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+  using var response = await http.SendAsync(request);
+  var text = await response.Content.ReadAsStringAsync();
+  if ((int)response.StatusCode != status) throw new Exception($"{path}: expected {status}, received {(int)response.StatusCode}: {text}");
+  if (string.IsNullOrWhiteSpace(text)) return default;
+  return JsonDocument.Parse(text).RootElement.Clone();
+}
+async Task<string> Login(User user) => (await Call(HttpMethod.Post, "Auth/login", new { email = user.Email, password }, null)).GetProperty("data").GetProperty("token").GetString()!;
+object Application(User user, string name) => new { storeName = name, contactName = user.FullName, contactEmail = user.Email, phone = "0901234567", address = "123 Test Street, Thu Duc, TP. Ho Chi Minh", addressType = "NEW", establishedDate = "2020-01-01", taxCode = "0123456789", shopMediaUrls = new[] { "https://example.com/shop-test.jpg" }, idCardFrontUrl = "https://example.com/test-front.jpg", idCardBackUrl = "https://example.com/test-back.jpg" };
+try {
+  db.Users.AddRange(users); await db.SaveChangesAsync();
+  var admin = await Login(users[0]); var owner = await Login(users[1]); var rejectedOwner = await Login(users[2]);
+  var application = (await Call(HttpMethod.Post, "users/seller-application", Application(users[1], "Shop smoke approved"), owner, 201)).GetProperty("data");
+  var id = application.GetProperty("id").GetInt32();
+  Check(application.GetProperty("kycStatus").GetString() == "PENDING", "create pending application through FE proxy");
+  await Call(HttpMethod.Get, "stores/me", null, null, 401); Check(true, "my shop requires authentication");
+  await Call(HttpMethod.Get, "stores/me", null, owner, 404); Check(true, "pending owner has no shop");
+  await Call(HttpMethod.Get, "admin/kyc-requests", null, owner, 403); Check(true, "casual user cannot access KYC admin");
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", new { latitude = 10.86, longitude = 106.77, locationConfirmed = true }, owner, 403); Check(true, "casual user cannot approve");
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", new { latitude = 91, longitude = 106.77, locationConfirmed = true }, admin, 400);
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", new { latitude = 10.86, longitude = 106.77, locationConfirmed = false }, admin, 400);
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", new { locationConfirmed = true }, admin, 400);
+  Check(await db.Stores.CountAsync(s => s.OwnerId == users[1].Id) == 0 && (await db.MerchantProfiles.AsNoTracking().SingleAsync(p => p.Id == id)).KycStatus == "PENDING", "invalid or unconfirmed coordinates leave DB unchanged");
+  var pending = (await Call(HttpMethod.Get, "admin/kyc-requests?status=PENDING", null, admin)).GetProperty("data");
+  Check(pending.EnumerateArray().Any(p => p.GetProperty("id").GetInt32() == id), "admin status filter returns pending profile");
+  var detail = (await Call(HttpMethod.Get, $"admin/kyc-requests/{id}", null, admin)).GetProperty("data");
+  Check(detail.GetProperty("idCardFrontUrl").GetString()!.Contains("test-front"), "admin receives uploaded document URL");
+  var verdict = new { latitude = 10.86, longitude = 106.77, locationConfirmed = true };
+  await Task.WhenAll(Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", verdict, admin), Call(HttpMethod.Put, $"admin/kyc-requests/{id}/approve", verdict, admin));
+  Check(await db.Stores.CountAsync(s => s.OwnerId == users[1].Id) == 1, "concurrent duplicate approval creates exactly one shop");
+  var store = await db.Stores.AsNoTracking().Include(s => s.Locations).SingleAsync(s => s.OwnerId == users[1].Id);
+  Check(store.Locations.Count == 1 && store.Latitude == 10.86 && store.Locations.Single().Longitude == 106.77, "approval persists shop and its location atomically");
+  var me = (await Call(HttpMethod.Get, "Auth/me", null, owner)).GetProperty("data");
+  Check(me.GetProperty("role").GetString() == "Shopper", "existing session can reload the approved Shopper role");
+  var mine = (await Call(HttpMethod.Get, "stores/me", null, owner)).GetProperty("data");
+  Check(mine.GetProperty("id").GetInt32() == store.Id && mine.GetProperty("ownerId").GetInt32() == users[1].Id, "my shop resolves authenticated ownership");
+  Check(mine.GetProperty("mediaUrls").GetArrayLength() == 1 && mine.GetProperty("taxCode").GetString() == "0123456789", "my shop retains business data and media after reload");
+  var publicStore = (await Call(HttpMethod.Get, $"stores/{store.Id}", null, null)).GetProperty("data");
+  Check(publicStore.GetProperty("name").GetString() == store.Name && !publicStore.TryGetProperty("idCardFrontUrl", out _), "public shop detail works without disclosing identity documents");
+  var list = (await Call(HttpMethod.Get, "stores?page=1&pageSize=200", null, null)).GetProperty("data");
+  Check(list.GetProperty("items").EnumerateArray().Any(s => s.GetProperty("storeId").GetInt32() == store.Id), "approved shop appears in public map list");
+  var nearby = (await Call(HttpMethod.Get, "map/nearby-stores?lat=10.86&lng=106.77&radiusKm=1&pageSize=200", null, null)).GetProperty("data");
+  Check(nearby.GetProperty("items").EnumerateArray().Any(s => s.GetProperty("storeId").GetInt32() == store.Id && s.GetProperty("distanceKm").GetDouble() == 0), "nearby map query returns the new shop at zero distance");
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{id}/reject", new { reason = "Already approved" }, admin, 409); Check(true, "already approved profile cannot be rejected");
+  await Call(HttpMethod.Post, "stores", new { name = "Duplicate", address = store.Address }, await Login(users[1]), 400); Check(true, "legacy store creation cannot duplicate the owner's shop");
+  var rejected = (await Call(HttpMethod.Post, "users/seller-application", Application(users[2], "Shop smoke rejected"), rejectedOwner, 201)).GetProperty("data").GetProperty("id").GetInt32();
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{rejected}/reject", new { reason = " " }, admin, 400); Check(true, "rejection requires a reason");
+  var rejection = (await Call(HttpMethod.Put, $"admin/kyc-requests/{rejected}/reject", new { reason = "Please replace the shop photos" }, admin)).GetProperty("data");
+  Check(rejection.GetProperty("kycStatus").GetString() == "REJECTED" && await db.Stores.CountAsync(s => s.OwnerId == users[2].Id) == 0, "rejection saves reason without creating shop");
+  Check((await Call(HttpMethod.Get, "Auth/me", null, rejectedOwner)).GetProperty("data").GetProperty("role").GetString() == "CasualUser", "rejected applicant keeps CasualUser role");
+  await Call(HttpMethod.Put, $"admin/kyc-requests/{rejected}/approve", verdict, admin, 409); Check(true, "rejected profile must be resubmitted before approval");
+  var realUser = await db.Users.SingleAsync(u => u.Id == users[1].Id); realUser.Role = "Banned"; await db.SaveChangesAsync();
+  await Call(HttpMethod.Get, $"stores/{store.Id}", null, null, 404);
+  var hiddenNearby = (await Call(HttpMethod.Get, "map/nearby-stores?lat=10.86&lng=106.77&radiusKm=1&pageSize=200", null, null)).GetProperty("data");
+  Check(!hiddenNearby.GetProperty("items").EnumerateArray().Any(s => s.GetProperty("storeId").GetInt32() == store.Id), "banned owner is excluded from public shop detail and nearby map");
+  Console.WriteLine($"Shop smoke passed: {checks} checks.");
+} finally {
+  db.ChangeTracker.Clear();
+  var ids = users.Where(u => u.Id > 0).Select(u => u.Id).ToArray();
+  var stores = await db.Stores.Where(s => ids.Contains(s.OwnerId)).Select(s => s.Id).ToListAsync();
+  await db.StoreLocations.Where(s => stores.Contains(s.StoreId)).ExecuteDeleteAsync();
+  await db.Stores.Where(s => ids.Contains(s.OwnerId)).ExecuteDeleteAsync();
+  await db.MerchantProfiles.Where(p => ids.Contains(p.UserId)).ExecuteDeleteAsync();
+  await db.RefreshTokens.Where(t => ids.Contains(t.UserId)).ExecuteDeleteAsync();
+  await db.Users.Where(u => ids.Contains(u.Id)).ExecuteDeleteAsync();
+  Console.WriteLine("Temporary shop smoke accounts and records removed.");
+}

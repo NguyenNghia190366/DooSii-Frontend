@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-23",
+  "environment": "Isolated Axios mock; synthetic identities and bank records; window.confirm stub only in fixture; no backend writes or bank transfers",
+  "checks": [
+    "PASS: mở shop giữ kiểm tra ghim, lý do trống và duyệt mô phỏng (phiên đầu)",
+    "PASS: ảnh lỗi khóa duyệt; tải lại ảnh hợp lệ mở nút (phiên đầu)",
+    "PASS: hủy xác nhận không ghi; đồng ý gửi đúng status/note/version, ẩn nút sau duyệt",
+    "PASS: đổi địa chỉ hai bước; lỗi ghi thử lại giữ requestId",
+    "PASS: lệnh chi cần giải trình, giữ version; lệnh lỗi tra cứu cùng mã 902",
+    "PASS: rút tiền kiểm tra ngân hàng riêng, hai bước, lỗi ghi giữ dữ liệu và thử lại",
+    "PASS: ghi nhận hoàn online hai bước, mã hoàn giữ số 0 đầu, lịch sử resolved chỉ đọc",
+    "PASS: cọc tra cứu khoản thu, cần xác nhận trả hàng/tiền tại quầy và version khi hoàn",
+    "PASS: đối soát nạp COD chỉ đọc, tải lại không tạo lệnh ghi"
+  ],
+  "responsive": [
+    {
+      "route": "/admin/shop-applications/301",
+      "errors": [],
+      "heading": "Tiệm Nắng — dữ liệu mô phỏng",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "errors": [],
+      "heading": "Đổi vị trí: Tiệm thử nghiệm",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "errors": [],
+      "heading": "Xác minh người PASS",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/withdrawals",
+      "errors": [],
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "errors": [],
+      "heading": "Đối soát thanh toán online",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "errors": [],
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "route": "/admin/withdrawals",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "scroll": 360,
+      "width": 360
+    },
+    {
+      "route": "/admin/withdrawals",
+      "scroll": 622,
+      "width": 638
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "scroll": 785,
+      "width": 800
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "scroll": 800,
+      "width": 800
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "scroll": 785,
+      "width": 800
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "scroll": 1905,
+      "width": 1920
+    }
+  ],
+  "syntheticWrites": [
+    {
+      "url": "/pass-verification/admin/801/review",
+      "body": {
+        "status": "APPROVED",
+        "note": "B3 mô phỏng: đã đối chiếu hai ảnh.",
+        "version": "test-pass-version"
+      }
+    },
+    {
+      "url": "/admin/shop-relocations/402/review",
+      "body": {
+        "decision": "REJECT",
+        "reason": "B3 mô phỏng: cần chỉnh lại địa chỉ.",
+        "clientRequestId": "95ff46df-01d9-4b5c-a462-dc4ff2c50533"
+      }
+    },
+    {
+      "url": "/admin/shop-relocations/402/review",
+      "body": {
+        "decision": "REJECT",
+        "reason": "B3 mô phỏng: cần chỉnh lại địa chỉ.",
+        "clientRequestId": "95ff46df-01d9-4b5c-a462-dc4ff2c50533"
+      }
+    },
+    {
+      "url": "/admin/bank-transfers/901/approve",
+      "body": {
+        "version": "transfer-test-v1",
+        "note": "B4 mô phỏng: đã đối chiếu tài khoản nhận."
+      }
+    },
+    {
+      "url": "/admin/bank-transfers/902/sync",
+      "body": {}
+    },
+    {
+      "url": "/Admin/withdrawals/1101/process",
+      "body": {
+        "isApproved": true,
+        "adminNote": "B4 mô phỏng: xét yêu cầu rút.",
+        "bankDetailsConfirmed": true
+      }
+    },
+    {
+      "url": "/Admin/withdrawals/1101/process",
+      "body": {
+        "isApproved": true,
+        "adminNote": "B4 mô phỏng: xét yêu cầu rút.",
+        "bankDetailsConfirmed": true
+      }
+    },
+    {
+      "url": "/admin/payment-reviews/1201/resolve",
+      "body": {
+        "bankReference": "000TEST-REFUND",
+        "note": "B4 ghi nhận hoàn mô phỏng."
+      }
+    },
+    {
+      "url": "/pickup-deposits/1301/resolve",
+      "body": {
+        "version": "deposit-test-v1",
+        "decision": "REFUND",
+        "note": "B4 hoàn cọc mô phỏng sau đối chiếu.",
+        "confirmedReturnAndCashHandled": true
+      }
+    }
+  ]
+}

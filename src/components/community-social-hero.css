@@ -1,0 +1,38 @@
+.community-social-hero{position:relative;width:min(100%,600px);height:clamp(370px,32cqi,460px);justify-self:center;pointer-events:none;user-select:none;color:#163b58}
+.social-preview-card{position:absolute;padding:8px 9px 5px;background:#fffaf0;border:1px solid #d4d3c8;border-radius:12px;box-shadow:0 8px 18px #163b5820;min-width:0}
+.social-preview-main{left:2%;top:3%;width:60%;transform:rotate(-1.5deg);z-index:2}
+.social-preview-extra{display:none}
+.social-preview-pass{left:57%;top:14%;width:42%;transform:rotate(3.5deg);z-index:3}
+.social-preview-back{left:57%;top:12%;width:40%;height:70%;transform:rotate(10deg);opacity:.48;filter:blur(.5px);z-index:1}
+.social-preview-header{display:flex;align-items:center;gap:7px;min-width:0;min-height:30px;margin-bottom:7px}
+.social-preview-avatar{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:clamp(20px,2.3cqi,30px);height:clamp(20px,2.3cqi,30px);border-radius:50%;background:#cfe3ee;color:#214f70}
+.social-preview-avatar svg{width:80%;height:80%;display:block}
+.social-preview-member{font:700 clamp(10px,1.1cqi,13px)/1.4 'Noto Serif',Georgia,serif;white-space:nowrap}
+.social-preview-badge{margin-left:auto;border-radius:12px;background:#cfe0e9;color:#214f70;padding:3px 8px;font:700 clamp(8px,.9cqi,11px)/1.4 Inter,sans-serif;white-space:nowrap}
+.social-preview-card>img{display:block;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;border-radius:6px;background:#e5e1d4}
+.social-preview-pass>img{aspect-ratio:1.1}
+.social-preview-caption{font:500 clamp(9px,1cqi,12px)/1.5 Inter,sans-serif;margin:8px 2px 9px;overflow-wrap:anywhere}
+.social-preview-icons{display:flex;align-items:center;gap:clamp(9px,1.2cqi,16px);padding:9px 2px 4px;border-top:1px solid #163b581c}
+.social-preview-icons svg{width:clamp(15px,1.7cqi,21px);height:clamp(15px,1.7cqi,21px);stroke-width:1.6;flex-shrink:0}
+.social-preview-icons .social-preview-bookmark{margin-left:auto}
+.social-preview-lines{display:grid;gap:5px;flex:1}.social-preview-lines i{width:65%;height:4px;background:#b8c5ca;border-radius:3px}.social-preview-lines i:last-child{width:45%}
+.social-preview-placeholder{height:65%;display:grid;place-items:center;background:#d4dfe3;border-radius:6px;color:#7d969e}
+.social-preview-floating-heart{position:absolute;left:77%;top:0;width:clamp(27px,3.7cqi,46px);height:auto;color:#b89452}
+.social-preview-floating-chat{position:absolute;left:-5%;top:54%;width:clamp(30px,3.7cqi,46px);height:auto;color:#214f70;z-index:4}
+.social-preview-disclaimer{position:absolute;top:calc(100% + 5px);right:0;font:400 9px/1.4 Inter,sans-serif;color:#526b78}
+@container(max-width:820px){.community-social-hero{height:370px}.social-preview-card{padding:6px 7px 4px;border-radius:10px}.social-preview-header{gap:4px}.social-preview-badge{padding:3px 5px}.social-preview-member{font-size:10px}.social-preview-caption{font-size:10px}}
+@container(max-width:620px){.community-social-hero{width:min(100%,380px);height:360px;margin-top:10px}.social-preview-main{left:1%;width:65%;top:5%}.social-preview-pass{left:56%;width:43%;top:22%}.social-preview-back{left:49%;top:17%;width:49%;height:65%}.social-preview-card>img{aspect-ratio:1.18}.social-preview-pass>img{aspect-ratio:1.05}.social-preview-header{min-height:26px}.social-preview-member{font-size:11px}.social-preview-badge{font-size:9px}.social-preview-avatar{width:23px;height:23px}.social-preview-icons svg{width:18px;height:18px}.social-preview-caption{font-size:10px}.social-preview-floating-heart{left:80%;width:33px}.social-preview-floating-chat{left:2%;top:-2%;width:34px}.social-preview-disclaimer{font-size:8px}}
+@container(max-width:340px){.community-social-hero{height:320px}.social-preview-member{font-size:9px}.social-preview-header{gap:3px}.social-preview-avatar{width:20px;height:20px}.social-preview-badge{font-size:8px;padding:3px 4px}.social-preview-caption{font-size:9px}.social-preview-icons{gap:8px;padding-top:7px}.social-preview-icons svg{width:16px;height:16px}}
+/* A third photo post occupies the middle gap on wide laptop/desktop windows. */
+@media(min-width:1700px){
+  .denim-community .denim-community-hero{grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:20px}
+  .community-social-hero{width:100%;max-width:none;height:clamp(500px,31cqi,580px)}
+  .social-preview-extra{display:block;left:0;top:17%;width:clamp(260px,17vw,340px);transform:rotate(-4deg);z-index:1}
+  .social-preview-extra picture{display:block}
+  .social-preview-extra .social-preview-badge{margin-left:0;margin-right:auto;font-size:10px}
+  .social-preview-extra picture img{display:block;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;border-radius:6px;background:#e5e1d4}
+  .social-preview-main{left:calc(50% - clamp(180px,11vw,220px));top:2%;width:clamp(360px,22vw,440px)}
+  .social-preview-pass{left:auto;right:0;top:12%;width:clamp(252px,16vw,320px)}
+  .social-preview-back{display:none}
+  .social-preview-floating-chat{left:-3%;top:6%}
+}

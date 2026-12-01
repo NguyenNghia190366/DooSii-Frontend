@@ -1,0 +1,280 @@
+.shopper-denim {
+  --ink: #163b58;
+  --paper: #f7f3e9;
+  --stitch: #c7ad7c;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(#b1a58b15 .7px, transparent .7px);
+  background-size: 5px 5px;
+}
+.shopper-denim a, .shopper-denim button { -webkit-tap-highlight-color: transparent; }
+.shopper-denim button { cursor: pointer; }
+.shopper-denim :is(a, button):focus-visible { outline: 3px solid #a16e31; outline-offset: 4px; }
+.shopper-denim button:disabled { cursor: default; }
+.denim-sidebar {
+  position: sticky; top: 0; height: 100dvh; padding: 36px 19px 25px;
+  display: flex; flex-direction: column; color: #f4ead3;
+  background-color: #183c55;
+  background-image: url('../../img/Hinh_Sidebar.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 3px 0 12px #183c5518;
+}
+.denim-brand { font: bold 51px/1 'Noto Serif', 'Times New Roman', serif; letter-spacing: -3px; text-align: center; padding: 8px 0 35px; }
+.denim-brand span { display: block; font: 9px/1.5 Inter, sans-serif; letter-spacing: 3px; margin-top: 13px; }
+.denim-navigation { display: grid; gap: 7px; }
+.denim-navigation a, .denim-explore a { display: flex; align-items: center; gap: 12px; padding: 13px 12px; border: 1px solid transparent; border-radius: 5px; font-size: 13px; }
+.denim-navigation a:hover, .denim-explore a:hover { background: #ffffff0e; }
+.denim-navigation .is-active, .denim-explore .is-active { background: #d5e3ec25; border-color: #d7e2e536; box-shadow: inset 0 0 0 3px #d5e3ec08; }
+.denim-sidebar { overflow: hidden; }
+.denim-brand { flex-shrink: 0; }
+.denim-navigation { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.denim-verification-navigation { margin-top: auto; padding-top: 22px; flex-shrink: 0; }
+.denim-verification-navigation a { display: flex; align-items: center; gap: 10px; padding: 12px 10px; border: 1px solid #c7ad7c70; border-radius: 5px; background: #f7f3e90a; }
+.denim-verification-navigation a:hover, .denim-verification-navigation .is-active { background: #d5e3ec25; }
+.denim-verification-navigation a:focus-visible { outline-offset: -3px; }
+.denim-verification-navigation svg { flex-shrink: 0; }
+.denim-verification-navigation strong { display: block; font-size: 12px; font-weight: 600; }
+.denim-verification-navigation small { display: block; margin-top: 4px; font-size: 11px; color: #e4d1ae; }
+.denim-verification-navigation a[data-status='ERROR'] small, .denim-verification-navigation a[data-status='REJECTED'] small { color: #f3c9b3; }
+.denim-explore { border-top: 1px solid #c7ad7c60; margin-top: 23px; padding-top: 14px; }
+.denim-workspace { min-width: 0; display: flex; flex-direction: column; }
+.denim-topbar { min-height: 78px; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #a3b0b650; background: #faf7efb0; }
+.denim-breadcrumb, .denim-account, .denim-profile { display: flex; align-items: center; gap: 16px; font-size: 12px; }
+.denim-breadcrumb strong { font-weight: 600; }
+.denim-account { gap: 20px; }
+.denim-profile { gap: 10px; font-weight: 600; }
+.denim-profile span { max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.denim-main { padding: 28px 32px 40px; flex: 1; }
+.denim-dashboard { display: grid; gap: 34px; }
+.denim-welcome { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px; border: 1px solid #8ba6b3; border-radius: 7px; background-color: #cfdee5; background-image: repeating-linear-gradient(125deg, #ffffff25 0, #ffffff25 1px, transparent 1px, transparent 4px), linear-gradient(105deg, #ffffff35, #829dad15); box-shadow: inset 0 0 0 5px #f6f1e560; }
+.denim-welcome::after { content: ''; position: absolute; inset: 6px; border: 1px dashed #a58d60; border-radius: 4px; pointer-events: none; }
+.denim-eyebrow { font-size: 9px; letter-spacing: 2.3px; font-weight: 600; margin-bottom: 8px; }
+.denim-welcome h1 { font: bold clamp(27px, 3.3vw, 46px)/1.15 'Noto Serif', 'Times New Roman', serif; overflow-wrap: anywhere; }
+.denim-welcome h1 + p { margin-top: 10px; font-size: 14px; }
+.denim-shopper-label { flex-shrink: 0; transform: rotate(-6deg); padding: 16px 25px; background: #e4d1ae; border: 1px solid #b39a6e; outline: 1px dashed #a68a58; outline-offset: -5px; box-shadow: 2px 3px 0 #163b5815; font: bold 17px 'Noto Serif', 'Times New Roman', serif; letter-spacing: 2px; }
+.shopper-denim h2 { color: var(--ink); font: bold clamp(24px, 2.4vw, 33px)/1.2 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim :is(#shop-products, #shop-groups) { scroll-margin-top: 20px; }
+.shopper-denim .denim-primary, .shopper-denim .denim-groups a.bg-indigo-600 { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; background: #214f70; border: 1px solid #153d5a; border-radius: 5px; outline: 1px dashed #d8c49a; outline-offset: -5px; color: #fff9e9; font-size: 12px; box-shadow: 0 2px 3px #163b5810; }
+.shopper-denim .denim-primary:hover, .shopper-denim .denim-groups a.bg-indigo-600:hover { background: #143c58; }
+.denim-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.denim-filters { display: flex; gap: 9px; flex-wrap: wrap; }
+.denim-filters button { border: 1px solid #9badb780; padding: 9px 15px; border-radius: 4px; background: #fffcf650; color: var(--ink); font-size: 12px; }
+.denim-filters button[aria-pressed='true'] { background: #214f70; color: #fff8e9; border-color: #214f70; }
+.denim-filters button:hover { box-shadow: inset 0 0 0 1px #214f7050; }
+.denim-reload { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; white-space: nowrap; }
+.shopper-denim .denim-product-grid { gap: 15px; }
+.shopper-denim .denim-product-card { padding: 5px; border: 1px solid #91a7b4; border-radius: 5px; background: #fffdf652; transition: box-shadow .2s, border-color .2s; }
+.shopper-denim .denim-product-card:hover { border-color: #214f70; box-shadow: 0 5px 15px #163b5812; }
+.denim-product-photo { position: relative; }
+.denim-product-photo > :first-child { border-radius: 3px; aspect-ratio: 4/5; background-color: #e8e2d6; }
+.denim-status { position: absolute; top: 11px; left: 10px; max-width: calc(100% - 20px); padding: 5px 10px; border-radius: 3px; background: #4d715c; color: #fffbed; outline: 1px dashed #ece2c9; outline-offset: -3px; font-size: 10px; }
+.denim-status[data-status='HIDDEN'] { background: #69717a; }
+.denim-status[data-status='LOCKED'] { background: #8c6d3c; }
+.denim-status[data-status='SOLD'] { background: #5c627f; }
+.shopper-denim .denim-product-card > .p-4 { padding: 14px 9px 12px; }
+.shopper-denim .denim-product-card h3 { font: bold 17px/1.4 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim .denim-price { color: var(--ink); font: bold 18px 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim .text-slate-500 { color: #647582; }
+.shopper-denim .text-indigo-600, .shopper-denim .text-pink-600 { color: #275c7d; }
+.shopper-denim .denim-groups { border-top: 1px solid #9badb740; padding-top: 28px; }
+.shopper-denim .denim-groups .gap-4 > button { font-size: 12px; }
+.shopper-denim .denim-groups article { border-color: #a1b1b9; background: #fffdf650; border-radius: 5px; }
+.shopper-denim .denim-groups article > a:first-child { display: flex; align-items: center; min-height: 120px; }
+.shopper-denim .denim-groups article img { width: 34%; height: 120px; object-fit: cover; margin: 5px; border-radius: 3px; }
+.shopper-denim .denim-groups article .p-4 { padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+.shopper-denim .denim-groups article h3 { font: bold 17px/1.4 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim .denim-groups article p { font-size: 11px; }
+.denim-footer { padding: 18px 32px; border-top: 1px solid #9badb735; color: #647582; font-size: 11px; }
+@media (min-width: 1600px) { .denim-main { width: 100%; max-width: 1500px; margin: auto; padding: 38px 45px; } }
+@media (max-width: 1150px) { .shopper-denim { grid-template-columns: 205px minmax(0, 1fr); } .denim-main { padding: 24px; } .denim-topbar { padding-inline: 24px; } .shopper-denim .denim-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shopper-denim .denim-groups > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .denim-account { gap: 13px; } }
+@media (max-width: 760px) {
+  .shopper-denim { display: block; }
+  .denim-sidebar { position: relative; height: auto; padding: 20px 16px 18px; }
+  .denim-sidebar { overflow: visible; }
+  .denim-verification-navigation { padding-top: 12px; margin-top: 5px; }
+  .denim-verification-navigation a { padding: 10px; }
+  .denim-verification-navigation a > span { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .denim-verification-navigation small { margin-top: 0; }
+  .denim-brand { display: block; text-align: left; font-size: 35px; padding: 0 10px 16px; letter-spacing: -2px; }
+  .denim-brand span { display: inline; margin-left: 18px; font-size: 8px; letter-spacing: 2px; }
+  .denim-navigation { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 5px; }
+  .denim-navigation { overflow-y: hidden; }
+  .denim-navigation a { white-space: nowrap; padding: 10px; font-size: 12px; }
+  .denim-explore { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 4px; }
+  .denim-explore a { padding: 8px 10px; font-size: 11px; }
+  .denim-topbar { flex-wrap: wrap; padding: 16px 20px; gap: 15px; }
+  .denim-account { margin-left: auto; }
+  .denim-profile span { display: none; }
+  .denim-main { padding: 20px 16px 30px; }
+  .denim-dashboard { gap: 28px; }
+  .denim-welcome { padding: 25px 20px; }
+  .denim-welcome h1 { font-size: 30px; }
+  .denim-welcome h1 + p { font-size: 12px; }
+  .denim-shopper-label { font-size: 11px; padding: 12px 14px; letter-spacing: 1px; }
+  .denim-toolbar { align-items: flex-start; }
+  .denim-filters { gap: 6px; }
+  .denim-filters button { padding: 8px 10px; font-size: 11px; }
+  .denim-reload { margin-top: 8px; }
+  .shopper-denim .denim-product-grid { gap: 10px; }
+  .shopper-denim .denim-groups > .grid { grid-template-columns: 1fr; }
+  .denim-status { top: 7px; left: 6px; font-size: 9px; }
+  .shopper-denim .denim-product-card h3 { font-size: 16px; }
+  .shopper-denim .denim-price { font-size: 17px; }
+  .denim-footer { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .shopper-denim * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Shared shop workspace: information, orders, wallet and map. */
+.shopper-denim .denim-page { --color-doosii-primary: #214f70; }
+.shopper-denim .denim-page h1 {
+  position: relative; padding: 28px; border: 1px solid #8ba6b3; border-radius: 6px;
+  background: repeating-linear-gradient(125deg, #ffffff25 0, #ffffff25 1px, transparent 1px, transparent 4px), #cfdee5;
+  box-shadow: inset 0 0 0 5px #f6f1e560; color: var(--ink);
+  font: 700 clamp(25px, 2.8vw, 36px)/1.4 'Noto Serif', 'Times New Roman', serif;
+  overflow-wrap: anywhere;
+}
+.shopper-denim .denim-page h1::after { content: ''; position: absolute; inset: 6px; border: 1px dashed #a58d60; border-radius: 3px; pointer-events: none; }
+.shopper-denim .denim-page h2 { font-size: 21px; line-height: 1.5; }
+.shopper-denim .denim-page h2.text-sm { font: 500 13px/1.7 Inter, sans-serif; }
+.shopper-denim .denim-page :is(.text-slate-800, .text-slate-900, .text-indigo-700, .text-indigo-600) { color: var(--ink); }
+.shopper-denim .denim-page .bg-white { background-color: #fffcf6; }
+.shopper-denim .denim-page :is(section, a.border, .glass-card, div.bg-white) {
+  border: 1px solid #a1b1b9; border-radius: 6px; box-shadow: 0 3px 10px #163b5805;
+}
+.shopper-denim .denim-page :is(.border-slate-100, .border-slate-200, .border-indigo-200) { border-color: #a1b1b966; }
+.shopper-denim .denim-page :is(a, button).bg-indigo-600,
+.shopper-denim .denim-page :is(a, button).bg-doosii-primary {
+  background-color: #214f70; color: #fff9e9; border: 1px solid #153d5a; border-radius: 5px;
+  outline: 1px dashed #d8c49a; outline-offset: -5px; box-shadow: 0 2px 3px #163b5810;
+}
+.shopper-denim .denim-page :is(a, button).bg-indigo-600:hover,
+.shopper-denim .denim-page :is(a, button).bg-doosii-primary:hover { background-color: #143c58; }
+.shopper-denim .denim-page :is(a, button).border { border-color: #91a7b4; border-radius: 5px; }
+.shopper-denim .denim-page :is(button, input, select, textarea):focus-visible { outline: 2px solid #a16e31; outline-offset: 3px; }
+.shopper-denim .denim-page :is(input, select, textarea) { min-width: 0; max-width: 100%; border: 1px solid #9badb7; border-radius: 5px; background-color: #fffdf7; color: var(--ink); }
+.shopper-denim .denim-page :is(input, select, textarea):disabled { opacity: .65; background-color: #eeeade; }
+.shopper-denim .denim-page :is(input[type='checkbox'], input[type='radio']) { accent-color: #214f70; }
+.shopper-denim .denim-page .glass-card { background-color: #fffcf6; backdrop-filter: none; }
+.shopper-denim .denim-page .denim-order-card { transition: border-color .2s, box-shadow .2s; }
+.shopper-denim .denim-page .denim-order-card:hover { border-color: #214f70; box-shadow: 0 5px 15px #163b5812; }
+.shopper-denim .denim-page .denim-order-card h2 { font-size: 17px; }
+.shopper-denim .denim-page .denim-order-card > p { font-family: 'Noto Serif', 'Times New Roman', serif; white-space: nowrap; }
+.shopper-denim .denim-page .denim-wallet-summary section { border-top: 3px solid #64849a; }
+.shopper-denim .denim-page .denim-wallet-header h1 { flex: 1; }
+.shopper-denim .denim-page .denim-wallet-summary section:first-child { background: #e4eceb; border-top-color: #214f70; }
+.shopper-denim .denim-page .denim-wallet-summary section p { font-family: 'Noto Serif', 'Times New Roman', serif; font-size: clamp(19px, 1.9vw, 25px); }
+.shopper-denim .denim-map-frame { padding: 5px; border: 1px solid #91a7b4; border-radius: 6px; background-color: #fffcf6; box-shadow: 0 5px 18px #163b5812; }
+.shopper-denim .denim-map-frame .leaflet-container { border-radius: 3px; font-family: Inter, sans-serif; }
+.shopper-denim .denim-map-frame .leaflet-popup-content-wrapper { background: #fffcf6; border: 1px solid #91a7b4; border-radius: 6px; color: var(--ink); }
+.shopper-denim .denim-map-frame .leaflet-popup-tip { background: #fffcf6; }
+.shopper-denim .denim-map-frame .leaflet-control-zoom a { background-color: #fffcf6; color: var(--ink); }
+@media (max-width: 1150px) {
+  .shopper-denim .denim-wallet-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shopper-denim .denim-page h1 { padding: 23px 20px; font-size: 26px; }
+  .denim-breadcrumb { flex-wrap: wrap; gap: 9px; }
+  .shopper-denim .denim-page h2 { font-size: 19px; }
+  .shopper-denim .denim-page section { padding: 20px; }
+  .shopper-denim .denim-order-card { flex-wrap: wrap; gap: 12px; padding: 15px; }
+  .shopper-denim .denim-order-card > .min-w-0 { flex-basis: calc(100% - 100px); }
+  .shopper-denim .denim-order-card > p { margin-left: auto; }
+  .shopper-denim .denim-map-frame { height: clamp(380px, 65dvh, 600px); }
+  .shopper-denim .denim-map-frame > [role='status'] { max-width: calc(100% - 32px); }
+}
+@media (max-width: 420px) { .shopper-denim .denim-wallet-summary { grid-template-columns: 1fr; } }
+
+/* Dashboard content for members and administrators shares the denim shell. */
+.shopper-denim .denim-role-content { --color-doosii-secondary: #214f70; }
+.shopper-denim .denim-role-content :is(section, article.border) { background: #fffcf6; border: 1px solid #a1b1b9; border-radius: 6px; }
+.shopper-denim .denim-role-content section { padding: 24px; }
+.shopper-denim .denim-role-content article.border { box-shadow: 0 3px 10px #163b5808; }
+.shopper-denim .denim-role-content article h3 { color: var(--ink); }
+.shopper-denim .denim-casual-dashboard article h3 { font-family: 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim .denim-role-content .text-doosii-secondary { color: var(--ink); }
+.shopper-denim .denim-quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+.shopper-denim .denim-quick-actions a { min-width: 0; padding: 22px 12px; border-radius: 5px; background: #fffcf6; border: 1px solid #91a7b4; transition: background-color .2s, box-shadow .2s; }
+.shopper-denim .denim-quick-actions a:hover { background: #e7eef0; box-shadow: 0 4px 12px #163b5810; }
+.shopper-denim .denim-quick-actions a svg { color: #275c7d; width: 27px; height: 27px; stroke-width: 1.5; }
+.shopper-denim .denim-quick-actions a span { color: var(--ink); }
+.shopper-denim .denim-admin-dashboard article.border { border-top: 3px solid #64849a; }
+.shopper-denim .denim-admin-dashboard article.border > p.text-2xl { font-family: 'Noto Serif', 'Times New Roman', serif; color: #214f70; }
+.shopper-denim .denim-admin-dashboard article h3 { font-size: 13px; line-height: 1.6; }
+.shopper-denim .denim-admin-dashboard .bg-indigo-500 { background-color: #64849a; }
+.shopper-denim .denim-admin-dashboard nav[aria-label='Tác vụ quản trị'] { padding-top: 20px; border-top: 1px dashed #a58d60; }
+@media (max-width: 760px) {
+  .shopper-denim .denim-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shopper-denim .denim-role-content section { padding: 18px; }
+  .shopper-denim .denim-role-content :is(input, select) { max-width: 100%; }
+  .shopper-denim .denim-casual-dashboard section > div.flex > label { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .denim-welcome { flex-wrap: wrap; }
+  .denim-shopper-label { margin-left: auto; }
+}
+
+/* Public shop/product pages and account screens share the dashboard palette. */
+.shopper-denim .denim-page { --color-doosii-secondary: #214f70; }
+.shopper-denim .denim-page :is(aside.bg-white, article.border, p.border) { background: #fffcf6; border: 1px solid #a1b1b9; border-radius: 6px; }
+.shopper-denim .denim-page :is(.text-doosii-primary, .text-doosii-secondary, .text-pink-600) { color: #214f70; }
+.shopper-denim .denim-page .bg-indigo-50 { background-color: #e6edef; }
+.shopper-denim .denim-page .bg-indigo-100 { background-color: #d7e5ec; }
+.shopper-denim .denim-route-product h1,
+.shopper-denim .denim-route-shop h1 { background: none; box-shadow: none; border: 0; padding: 0; line-height: 1.45; }
+.shopper-denim :is(.denim-route-product, .denim-route-shop) h1::after { display: none; }
+.shopper-denim .denim-route-product h1 + p { font-family: 'Noto Serif', 'Times New Roman', serif; font-size: 29px; }
+.shopper-denim .denim-route-product .grid > * { min-width: 0; }
+.shopper-denim .denim-route-product .grid > .space-y-3 > .overflow-hidden { border-color: #91a7b4; border-radius: 6px; padding: 5px; background: #fffcf6; box-shadow: 0 5px 18px #163b5810; }
+.shopper-denim .denim-shop-cover { background: repeating-linear-gradient(125deg, #ffffff10 0, #ffffff10 1px, transparent 1px, transparent 4px), linear-gradient(115deg, #183c55, #64849a); border-bottom: 1px dashed #c7ad7c; }
+.shopper-denim .denim-route-shop section { border-radius: 6px; }
+.shopper-denim .denim-route-shop article { border-radius: 5px; border-color: #a1b1b9; background: #fffcf6; }
+.shopper-denim .denim-route-shop article h3 { font-family: 'Noto Serif', 'Times New Roman', serif; }
+.shopper-denim .denim-route-user-profile .glass-card { box-shadow: 0 3px 12px #163b5808; border-color: #a1b1b9; }
+.shopper-denim .denim-route-user-profile aside.glass-card { border-top: 3px solid #64849a; }
+.shopper-denim .denim-route-user-profile input[readonly] { background: #f0ede4; color: #647582; }
+.shopper-denim .denim-chat-grid { grid-template-columns: minmax(0, 1fr); }
+.shopper-denim .denim-chat-grid > * { min-width: 0; }
+.shopper-denim .denim-chat-inbox { border-top: 3px solid #64849a; }
+.shopper-denim .denim-chat-inbox button.bg-indigo-50 { background: #d7e5ec; outline: 1px dashed #91a7b4; outline-offset: -4px; }
+.shopper-denim .denim-chat-inbox > button { border-radius: 5px; }
+.shopper-denim .denim-chat-history { background-color: #f0ece2; border: 1px solid #a1b1b950; border-radius: 5px; overscroll-behavior: contain; }
+.shopper-denim .denim-chat-history article { border: 1px solid #a1b1b960; border-radius: 6px; box-shadow: 0 2px 3px #163b5805; overflow-wrap: anywhere; }
+.shopper-denim .denim-chat-history article.ml-auto { background: #d7e5ec; border-color: #91a7b4; }
+.shopper-denim .denim-chat-thread > div:first-child { padding-bottom: 14px; border-bottom: 1px dashed #a1b1b9; }
+.shopper-denim .denim-chat-thread form { min-width: 0; }
+.shopper-denim .denim-chat-thread textarea { resize: vertical; }
+@media (min-width: 1100px) { .shopper-denim .denim-chat-grid { grid-template-columns: 270px minmax(0, 1fr); } }
+@media (min-width: 1400px) { .shopper-denim .denim-chat-grid { grid-template-columns: 300px minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .shopper-denim .denim-route-product h1, .shopper-denim .denim-route-shop h1 { font-size: 26px; }
+  .shopper-denim .denim-chat-inbox { max-height: 310px; overflow-y: auto; }
+  .shopper-denim .denim-chat-history { height: clamp(300px, 52dvh, 420px); padding: 12px; }
+  .shopper-denim .denim-chat-thread form:last-child label { display: grid; gap: 5px; }
+  .shopper-denim .denim-chat-thread form:last-child input { margin-left: 0; }
+}
+.shopper-denim.denim-auth {
+  display: flex;
+  background: #17384f url('../../img/Hinh_Sidebar.png') center / cover;
+  color: #163b58;
+  padding: 40px 16px;
+}
+.denim-auth > .glass-card {
+  background: #f7f3e9;
+  border: 1px solid #c7ad7c;
+  outline: 1px dashed #c7ad7c;
+  outline-offset: -9px;
+  border-radius: 8px;
+  box-shadow: 0 18px 60px #00142666;
+}
+.denim-auth h2 { font-family: 'Noto Serif', 'Times New Roman', serif; color: #163b58; line-height: 1.4; }
+.denim-auth input { background: #fffdf7; border-color: #aab7bd; color: #163b58; }
+.denim-auth button[type='submit'] { background: #245777; color: #fff8e6; border: 1px solid #c7ad7c; box-shadow: none; }
+.denim-auth a { color: #245777; }
+.denim-chat-compose textarea { margin: 0; min-height: 72px; }
+.denim-chat-compose button { align-self: stretch; }
+.denim-route-map button:not(:disabled) { background-color: #245777; color: #fff8e6; border-radius: 8px; padding: 8px 12px; }

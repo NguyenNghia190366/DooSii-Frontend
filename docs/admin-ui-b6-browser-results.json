@@ -1,0 +1,1709 @@
+{
+  "date": "2026-11-25",
+  "fixture": ".build-part7/admin-b6-preview.html",
+  "isolation": "Synthetic Axios adapter. No real BE mutations or banking. Native confirm stub only in fixture.",
+  "responsive": [
+    {
+      "route": "/dashboard",
+      "alerts": [],
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/analytics",
+      "alerts": [],
+      "heading": "Thống kê quản trị",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-applications",
+      "alerts": [],
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 760
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "alerts": [],
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789ABCDEF0123456789ABCD",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "alerts": [],
+      "heading": "Xác minh người PASS",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 680
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "alerts": [],
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 760
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "alerts": [],
+      "heading": "Đổi vị trí: SYNTHETIC0123456789ABCDEF0123456789ABCDEF01",
+      "scroll": 3931,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/withdrawals",
+      "alerts": [],
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "alerts": [],
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "alerts": [],
+      "heading": "Đối soát thanh toán online",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "alerts": [],
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 820
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/disputes",
+      "alerts": [],
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/disputes/601",
+      "alerts": [],
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/returns",
+      "alerts": [],
+      "heading": "Bất đồng trả hàng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/community-reports",
+      "alerts": [],
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "recheck": true,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/dashboard",
+      "alerts": [],
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/analytics",
+      "alerts": [],
+      "heading": "Thống kê quản trị",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-applications",
+      "alerts": [],
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "alerts": [],
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789ABCDEF0123456789ABCD",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "alerts": [],
+      "heading": "Xác minh người PASS",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "alerts": [],
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "alerts": [],
+      "heading": "Đổi vị trí: SYNTHETIC0123456789ABCDEF0123456789ABCDEF01",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/withdrawals",
+      "alerts": [],
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "alerts": [],
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "alerts": [],
+      "heading": "Đối soát thanh toán online",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "alerts": [],
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/disputes",
+      "alerts": [],
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/disputes/601",
+      "alerts": [],
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/returns",
+      "alerts": [],
+      "heading": "Bất đồng trả hàng",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/community-reports",
+      "alerts": [],
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/dashboard",
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/analytics",
+      "heading": "Thống kê quản trị",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-applications",
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "heading": "Xác minh người PASS",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "heading": "Đổi vị trí: SYNTHETIC0123456789ABCD",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/withdrawals",
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "heading": "Đối soát thanh toán online",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/disputes",
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/disputes/601",
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/returns",
+      "heading": "Bất đồng trả hàng",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "media": [
+        {
+          "client": 232,
+          "natural": 1254
+        },
+        {
+          "client": 77,
+          "natural": 1254
+        },
+        {
+          "client": 77,
+          "natural": 1254
+        }
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/dashboard",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/analytics",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-applications",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/withdrawals",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/disputes",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/disputes/601",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/returns",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/community-reports",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/dashboard",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/analytics",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-applications",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/withdrawals",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/disputes",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/disputes/601",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/returns",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/community-reports",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "table20Rows": true,
+      "phase": "final",
+      "scroll": 375,
+      "table": {
+        "client": 342,
+        "left": 0,
+        "rows": 20,
+        "scroll": 680
+      },
+      "width": 390
+    }
+  ],
+  "finalResponsive": [
+    {
+      "route": "/dashboard",
+      "alerts": [],
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/analytics",
+      "alerts": [],
+      "heading": "Thống kê quản trị",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-applications",
+      "alerts": [],
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 760
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "alerts": [],
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789ABCDEF0123456789ABCD",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "alerts": [],
+      "heading": "Xác minh người PASS",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 680
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "alerts": [],
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 760
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/withdrawals",
+      "alerts": [],
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "alerts": [],
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "alerts": [],
+      "heading": "Đối soát thanh toán online",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "alerts": [],
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 345,
+      "tables": [
+        {
+          "client": 311,
+          "scroll": 820
+        }
+      ],
+      "width": 360
+    },
+    {
+      "route": "/admin/disputes",
+      "alerts": [],
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/disputes/601",
+      "alerts": [],
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/returns",
+      "alerts": [],
+      "heading": "Bất đồng trả hàng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/admin/community-reports",
+      "alerts": [],
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 345,
+      "tables": [],
+      "width": 360
+    },
+    {
+      "route": "/dashboard",
+      "alerts": [],
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/analytics",
+      "alerts": [],
+      "heading": "Thống kê quản trị",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-applications",
+      "alerts": [],
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "alerts": [],
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789ABCDEF0123456789ABCD",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "alerts": [],
+      "heading": "Xác minh người PASS",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "alerts": [],
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/withdrawals",
+      "alerts": [],
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "alerts": [],
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "alerts": [],
+      "heading": "Đối soát thanh toán online",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "alerts": [],
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/disputes",
+      "alerts": [],
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/disputes/601",
+      "alerts": [],
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/returns",
+      "alerts": [],
+      "heading": "Bất đồng trả hàng",
+      "scroll": 1366,
+      "width": 1366
+    },
+    {
+      "route": "/admin/community-reports",
+      "alerts": [],
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/dashboard",
+      "heading": "Xin chào, Admin mô phỏng!",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/analytics",
+      "heading": "Thống kê quản trị",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-applications",
+      "heading": "Đơn đăng ký mở shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "heading": "SYNTHETIC0123456789ABCDEF0123456789",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "heading": "Xác minh người PASS",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "heading": "Yêu cầu đổi vị trí shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/withdrawals",
+      "heading": "Yêu cầu rút tiền",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "heading": "Hoàn tiền và chi trả shop",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "heading": "Đối soát thanh toán online",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Đối soát nạp ví phí COD",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/disputes",
+      "heading": "Khiếu nại đơn hàng",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/disputes/601",
+      "heading": "Xử lý khiếu nại · Đơn #601",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/returns",
+      "heading": "Bất đồng trả hàng",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "heading": "Báo cáo cộng đồng",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "media": [
+        {
+          "client": 232,
+          "natural": 1254
+        },
+        {
+          "client": 77,
+          "natural": 1254
+        },
+        {
+          "client": 77,
+          "natural": 1254
+        }
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/dashboard",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/analytics",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-applications",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "expanded": false,
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/withdrawals",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/disputes",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/disputes/601",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/admin/returns",
+      "phase": "final",
+      "scroll": 1920,
+      "width": 1920
+    },
+    {
+      "route": "/admin/community-reports",
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    },
+    {
+      "route": "/dashboard",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/analytics",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-applications",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-applications/301",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/seller-verifications",
+      "table20Rows": true,
+      "phase": "final",
+      "scroll": 375,
+      "table": {
+        "client": 342,
+        "left": 0,
+        "rows": 20,
+        "scroll": 680
+      },
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/shop-relocations/402",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/withdrawals",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/bank-transfers",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/payment-reviews",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/cod-fee-top-ups",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/disputes",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/disputes/601",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/returns",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/community-reports",
+      "phase": "final",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 1351,
+      "width": 1366
+    },
+    {
+      "route": "/admin/community-reports",
+      "expanded": true,
+      "phase": "final",
+      "scroll": 1905,
+      "width": 1920
+    }
+  ],
+  "access": [
+    {
+      "role": "Guest",
+      "route": "/admin/analytics",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/shop-applications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/shop-applications/301",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/seller-verifications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/shop-relocations",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/shop-relocations/402",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/withdrawals",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/bank-transfers",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/payment-reviews",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/disputes",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/disputes/601",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/returns",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "Guest",
+      "route": "/admin/community-reports",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 0,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/analytics",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/shop-applications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/shop-applications/301",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/seller-verifications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/shop-relocations",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/shop-relocations/402",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/withdrawals",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/bank-transfers",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/payment-reviews",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/disputes",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/disputes/601",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/returns",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "CasualUser",
+      "route": "/admin/community-reports",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 6,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/analytics",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/shop-applications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/shop-applications/301",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/seller-verifications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/shop-relocations",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/shop-relocations/402",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/withdrawals",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/bank-transfers",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/payment-reviews",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/disputes",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/disputes/601",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/returns",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Shopper",
+      "route": "/admin/community-reports",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 4,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/analytics",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/shop-applications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/shop-applications/301",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/seller-verifications",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/shop-relocations",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/shop-relocations/402",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/withdrawals",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/bank-transfers",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/payment-reviews",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/cod-fee-top-ups",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/disputes",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/disputes/601",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/returns",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    },
+    {
+      "role": "Banned",
+      "route": "/admin/community-reports",
+      "heading": "Công cụ nghiệm thu mô phỏng",
+      "adminMenu": 0,
+      "allReadCount": 1,
+      "adminReads": []
+    }
+  ],
+  "forms": [
+    {
+      "form": "shop application",
+      "pass": true,
+      "details": "Pin confirmation and rejection reason required; error/retry preserves draft; busy submit disabled; rejected status visible."
+    },
+    {
+      "form": "PASS verification",
+      "pass": true,
+      "details": "Image failure blocks approval; both images then enable; cancelled native-confirm stub writes zero; approval carries version and hides decision."
+    },
+    {
+      "form": "relocation",
+      "pass": true,
+      "details": "Two-step review writes zero initially; forced failure retains requestId on retry; resolved form removed."
+    },
+    {
+      "form": "withdrawal",
+      "pass": true,
+      "details": "Independent bank confirmation required; review/back writes zero; approved internal result retains bankDetailsConfirmed and removes form."
+    },
+    {
+      "form": "bank transfer",
+      "pass": true,
+      "details": "Note required; cancellation writes zero; approval sends version/note; TEST mode preserved."
+    },
+    {
+      "form": "failed transfer sync",
+      "pass": true,
+      "details": "Reconcile reuses transfer902 sync endpoint; never creates a new transfer."
+    },
+    {
+      "form": "payment reconciliation",
+      "pass": true,
+      "details": "First confirmation writes zero; resolved filter retains refund reference and removes completed form."
+    },
+    {
+      "form": "pickup deposit",
+      "pass": true,
+      "details": "Receipts visible; return/counter confirmation required; review and version retained on REFUND."
+    },
+    {
+      "form": "dispute",
+      "pass": true,
+      "details": "Review writes zero; RELEASE_SELLER verdict resolves and hides form."
+    },
+    {
+      "form": "community moderation",
+      "pass": true,
+      "details": "Hide/cancel/reopen use inline confirmation and same version; report DISMISS requires review; completed record leaves pending queue."
+    }
+  ],
+  "other": [
+    {
+      "check": "resource states",
+      "pass": true,
+      "details": "Error/loading do not show false empty; EMPTY distinct; recover returns 3 records."
+    },
+    {
+      "check": "table and navigation",
+      "pass": true,
+      "details": "20 PASS rows; table scrolls internally via arrow key; shop filter leaves one record; detail breadcrumb/back; menu Escape both toggle/link, restores focus; filter resets page2 to page1."
+    }
+  ],
+  "fixes": [
+    "Relocation address intrinsic grid width",
+    "Expanded moderation post intrinsic grid width",
+    "Escape on admin menu toggle"
+  ]
+}

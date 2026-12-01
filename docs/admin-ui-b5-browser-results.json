@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-23",
+  "fixture": ".build-part7/admin-operations-preview.html",
+  "environment": "Axios adapter mocks; no BE calls; no real data or money changes",
+  "checks": [
+    {
+      "screen": "analytics",
+      "dimensions": {
+        "scroll": 1351,
+        "width": 1366
+      }
+    },
+    {
+      "check": "dispute",
+      "result": "PASS",
+      "details": "Filter resets page 1; first confirmation writes 0; forced write error retains draft; retry resolves and removes form."
+    },
+    {
+      "check": "report moderation",
+      "result": "PASS",
+      "details": "Gallery changes image; first review writes 0; back preserves note; forced error/retry; processed record retains reviewer and note, hides public link and decision form."
+    },
+    {
+      "check": "missing original",
+      "result": "PASS",
+      "details": "404 permits DISMISS only; 500 disables both; synthetic 404 dismissal completes with one PUT."
+    },
+    {
+      "check": "returns and resource states",
+      "result": "PASS",
+      "details": "Order601 navigation target verified with mock stub; loading/error/empty distinct; retry restores record."
+    },
+    {
+      "screen": "returns",
+      "dimensions": {
+        "scroll": 1366,
+        "width": 1366
+      }
+    },
+    {
+      "screen": "disputes",
+      "dimensions": {
+        "scroll": 1366,
+        "width": 1366
+      }
+    },
+    {
+      "screen": "dispute detail",
+      "dimensions": {
+        "scroll": 1351,
+        "width": 1366
+      }
+    },
+    {
+      "screen": "dispute detail mobile",
+      "dimensions": {
+        "scroll": 375,
+        "width": 390
+      }
+    },
+    {
+      "screen": "disputes mobile",
+      "dimensions": {
+        "scroll": 375,
+        "width": 390
+      }
+    },
+    {
+      "screen": "reports expanded mobile",
+      "dimensions": {
+        "scroll": 375,
+        "width": 390
+      }
+    },
+    {
+      "screen": "returns mobile",
+      "dimensions": {
+        "scroll": 375,
+        "width": 390
+      }
+    },
+    {
+      "screen": "analytics mobile",
+      "dimensions": {
+        "scroll": 375,
+        "width": 390
+      }
+    },
+    {
+      "check": "analytics zero dataset",
+      "result": "PASS",
+      "details": "All amounts/counts zero; no orders text replaces chart; no NaN."
+    },
+    {
+      "screen": "reports expanded laptop",
+      "dimensions": {
+        "scroll": 1351,
+        "width": 1366
+      }
+    }
+  ]
+}

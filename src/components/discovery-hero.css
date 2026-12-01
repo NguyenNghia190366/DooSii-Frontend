@@ -1,0 +1,41 @@
+/* A dashboard has a sidebar, so respond to the banner's available width too. */
+.casual-hero-frame{container-type:inline-size;min-width:0}
+.shopper-denim .casual-hero{min-height:420px;padding:32px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px}
+.shopper-denim .casual-hero h1{font-family:'Sigmar','Noto Serif',Georgia,serif;font-weight:400;font-synthesis:none;font-size:clamp(30px,3.2vw,48px);line-height:1.35;letter-spacing:-.6px;overflow-wrap:anywhere;margin:18px 0}
+.casual-hero-name{display:block}
+.casual-hero .guest-hero-description{max-width:390px;font-size:14px;line-height:1.8}
+.casual-ornament{width:230px;margin-bottom:16px;color:#214f70;pointer-events:none}
+.casual-ornament svg{display:block;width:100%;height:auto;overflow:visible}
+.casual-ornament .casual-ornament-mobile{display:none}
+.casual-ornament .casual-thread,.casual-ornament .casual-star{color:#a37c34}
+.casual-signature{display:flex;align-items:center;gap:8px;margin-top:26px;pointer-events:none}
+.casual-taste-tag{display:inline-block;max-width:100%;padding:12px 20px;background:#ead8b3;border:1px solid #b99c65;border-radius:7px;outline:1px dashed #a68a58;outline-offset:-5px;box-shadow:1px 3px 4px #163b5815;color:#163b58;font:600 15px/1.5 Inter,sans-serif;transform:rotate(-4deg);text-align:center}
+.casual-signature-thread{width:86px;height:42px;color:#a37c34;flex-shrink:0}
+.casual-signature-thread>path:last-child{color:#214f70}
+.casual-hero .guest-patch{left:35%;bottom:5%}
+.casual-hero .guest-hero-art img{max-height:none}
+@container (max-width:720px){
+  .shopper-denim .casual-hero{grid-template-columns:1fr;min-height:0;padding:28px 24px;gap:20px}
+  .shopper-denim .casual-hero h1{font-size:clamp(28px,6cqi,42px)}
+  .casual-hero .guest-hero-art{width:min(100%,460px);margin:auto}
+  .casual-hero .guest-hero-art img{max-height:340px}
+}
+/* Let the ornaments occupy their own column, so even a long name cannot overlap them. */
+@container (max-width:560px){
+  .casual-hero .guest-hero-copy{display:grid;grid-template-columns:minmax(0,1fr) 76px;column-gap:12px;align-items:start}
+  .casual-hero .guest-eyebrow{grid-column:1/-1;grid-row:1;margin-bottom:10px}
+  .casual-hero h1{grid-column:1;grid-row:2}
+  .casual-hero .guest-hero-description{grid-column:1/-1;grid-row:3;margin-top:12px}
+  .casual-ornament{grid-column:2;grid-row:2;width:76px;height:61px;margin:9px 0 0;justify-self:center}
+  .casual-ornament .casual-ornament-desktop{display:none}
+  .casual-ornament .casual-ornament-mobile{display:block}
+  .casual-signature{grid-column:2;grid-row:2;margin:69px 0 8px;justify-content:center}
+  .casual-taste-tag{padding:9px 10px;font-size:11px;line-height:1.55;transform:rotate(-6deg)}
+  .casual-signature-thread{display:none}
+}
+@container (max-width:340px){
+  .casual-hero .guest-hero-copy{grid-template-columns:minmax(0,1fr) 64px;column-gap:10px}
+  .shopper-denim .casual-hero h1{font-size:clamp(22px,7cqi,28px)}
+  .casual-taste-tag{font-size:10px;padding:9px 7px}
+}
+@media(max-width:760px){.shopper-denim .casual-hero{padding:26px 20px}.casual-hero .guest-hero-description{font-size:13px}}

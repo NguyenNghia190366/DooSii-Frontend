@@ -1,0 +1,483 @@
+{
+  "Passed": 94,
+  "Checks": [
+    {
+      "Group": "schema",
+      "Name": "Model matches migration",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal",
+      "Name": "Three mixed holds reserve 4500 sales and 3000 prepaid",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal",
+      "Name": "Held earnings excluded from withdrawal",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal",
+      "Name": "Withdrawal holds only remaining earnings",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal",
+      "Name": "Release while withdrawal pending returns only original split",
+      "Passed": true
+    },
+    {
+      "Group": "withdrawal",
+      "Name": "Cleanup restores earnings exactly",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "eligibility",
+      "Name": "Failed delivery alone does not release",
+      "Passed": true
+    },
+    {
+      "Group": "eligibility",
+      "Name": "In-transit return does not release",
+      "Passed": true
+    },
+    {
+      "Group": "eligibility",
+      "Name": "Cannot charge during return",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Terminal SQL failure propagated",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Failed terminal preserves both funds and HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No terminal survives failure",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Product still owned after rollback",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Terminal SQL failure propagated",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Failed terminal preserves both funds and HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No terminal survives failure",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Product still owned after rollback",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Terminal SQL failure propagated",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Failed terminal preserves both funds and HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No terminal survives failure",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Product still owned after rollback",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Terminal SQL failure propagated",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Failed terminal preserves both funds and HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "No terminal survives failure",
+      "Passed": true
+    },
+    {
+      "Group": "rollback",
+      "Name": "Product still owned after rollback",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "Pickup charge/release has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "races",
+      "Name": "COD collection/failure has one winner",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "One result anchored to original HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "terminal",
+      "Name": "Exact original-source result, no double debit/credit",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Wrong HOLD anchor blocks wallet spending",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Charge replay rejects another source's HOLD",
+      "Passed": true
+    },
+    {
+      "Group": "integrity",
+      "Name": "Restoring original anchor restores consistent accounting",
+      "Passed": true
+    },
+    {
+      "Group": "database",
+      "Name": "Unique HOLD anchor blocks charge after release",
+      "Passed": true
+    },
+    {
+      "Group": "database",
+      "Name": "All actual terminal entries anchored exactly once",
+      "Passed": true
+    },
+    {
+      "Group": "final",
+      "Name": "No pending withdrawal or held fee left",
+      "Passed": true
+    },
+    {
+      "Group": "final",
+      "Name": "No stranded source locks",
+      "Passed": true
+    }
+  ],
+  "Winners": {
+    "PICKUP_CHARGE": 6,
+    "COD_CHARGE": 2,
+    "COD_RELEASE": 4
+  },
+  "Date": "2026-11-18",
+  "BackendTotalIncludingRegressions": 674,
+  "FrontendWalletApiTests": 3
+}
