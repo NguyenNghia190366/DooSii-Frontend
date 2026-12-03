@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Step 4.1):** Trang /holds hiện đã tích hợp Pickup Reservation + Deposit API thật (pickupApi.js, pickupDepositApi.js). Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # Bước 4.1 — Chốt phạm vi thay thế các luồng local
 
 Ngày chốt: 16/10/2026 (Asia/Saigon). Đây là kết quả rà mã nguồn và quyết định triển khai cho các bước kế tiếp. Bước 4.1 chỉ bổ sung tài liệu; chưa xóa màn hình, đổi API, chạy migration hoặc xóa dữ liệu người dùng.

@@ -13,8 +13,8 @@
 
 Tạo bằng built-in `image_gen`, dựa trên board đã được duyệt. Ảnh mới được lưu trong workspace:
 
-- [Không gian shop](D:/Summer26/EXE101/CheckPoint3MVP/FE/src/img/community-hero-shop.png)
-- [Túi da](D:/Summer26/EXE101/CheckPoint3MVP/FE/src/img/community-hero-bag.png)
+- [Không gian shop](../src/img/community-hero-shop.png)
+- [Túi da](../src/img/community-hero-bag.png)
 
 Không sử dụng các ảnh minh họa này làm dữ liệu bài đăng thật.
 

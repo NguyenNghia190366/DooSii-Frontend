@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Pickup B5):** Luồng Pickup hiện đã bao gồm đặt cọc PayOS 20% (pickupDepositApi.js). Xem [pickup-b6.md](./pickup-b6.md) và [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # B5 — Giao diện giữ đồ rồi nhận tại shop
 
 Triển khai ngày 28/10/2026, theo hợp đồng `BE/documents/pickup-reservation-contract.md`.

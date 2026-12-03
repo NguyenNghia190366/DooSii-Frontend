@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Superseded:** Endpoint /api/stores/{storeId}/spot-posts hiện trả 503; ShopSpotPosts.jsx đã chuyển sang /api/community/posts?storeId=... và /community/new?type=other&storeId=.... Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # 5.4 — SPOT trên trang shop
 
 ## Luồng người dùng

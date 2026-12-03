@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Part 6):** Các phần COD Fee Wallet (giữ phí 2.5%), Delivery Issues (deliveryIssueApi.js) và Online Returns (eturnApi.js) hiện đã được triển khai. Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # Update part 6
 
 Implemented: file avatar selection with preview and Cloudinary upload on save; Shopper map uses `/stores/me`; removed nearby radius controls; clearer map buttons; denim login/register/checkout; dashboard event block and duplicate sales shortcut removed; verification shortcut hidden when `isAbleToSell`; buyer cancellation in order details; chat composer alignment and paginated shop product picker; QR/COD checkout.

@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Step 4.2):** Trang /holds hiện đã mở lại với luồng Pickup API thật (pickup-b1..b6.md). Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # Bước 4.2 — Dừng giữ hàng, cọc và checkout local
 
 ## Hành vi mới

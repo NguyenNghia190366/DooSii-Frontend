@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone:** Kết nối SignalR /hubs/chat cho FE hiện đã hoàn thiện. Xem [realtime-step5-3.md](./realtime-step5-3.md) và [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # B7 — Chat người mua và shop
 
 `/chat` dùng ApiChat + Axios, thay route Chat prototype. Các nút Nhắn shop ở ShopDetail/ApiProductDetail mang shopId/productId đến chat; guest được đưa qua login rồi quay lại đúng context. Nút không hiện với chủ shop. OpenChat lấy owner từ API shop, kiểm tra product thuộc shop rồi POST tạo/lấy hội thoại; BE xác minh lại.

@@ -56,6 +56,7 @@ const Register = () => {
             <input 
               type="text" 
               required
+              maxLength={100}
               value={fullname}
               onChange={e => setFullname(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-doosii-primary focus:outline-none transition"
@@ -67,6 +68,7 @@ const Register = () => {
             <input 
               type="email" 
               required
+              maxLength={256}
               value={email}
               onChange={e => setEmail(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-doosii-primary focus:outline-none transition"
@@ -77,18 +79,22 @@ const Register = () => {
             <label className="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
             <input 
               type="password"
-              minLength={6}
+              minLength={8}
+              maxLength={72}
               required
               value={password}
               onChange={e => setPassword(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-doosii-primary focus:outline-none transition"
               placeholder="••••••••"
             />
+            <span className="mt-1 block text-xs text-slate-500">Ít nhất 8 ký tự (tối đa 72 ký tự).</span>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Xác nhận mật khẩu</label>
             <input 
               type="password" 
+              minLength={8}
+              maxLength={72}
               required
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}

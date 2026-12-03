@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone:** Route /wallet và kết nối SignalR /hubs/notifications hiện đã hoàn thiện. Xem [03-DATABASE-AND-ENTITIES.md](./03-DATABASE-AND-ENTITIES.md) và [realtime-step5-2.md](./realtime-step5-2.md).
+
 # B6 — Chuông thông báo qua Axios
 
 MainLayout hiển thị `NotificationsBell` theo key user ID, thay dữ liệu thông báo local ở navbar. API dùng axiosClient chung, JWT/refresh và session epoch; không gửi userId từ FE để chọn người nhận.

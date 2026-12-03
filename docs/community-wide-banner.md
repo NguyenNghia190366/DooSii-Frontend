@@ -11,7 +11,7 @@
 
 ## Asset và công cụ
 
-[Ảnh denim](D:/Summer26/EXE101/CheckPoint3MVP/FE/src/img/community-hero-denim.png), tạo bằng built-in image_gen (không dùng CLI), chỉ dùng cho banner minh họa.
+[Ảnh denim](../src/img/community-hero-denim.png), tạo bằng built-in image_gen (không dùng CLI), chỉ dùng cho banner minh họa.
 
 Prompt:
 
