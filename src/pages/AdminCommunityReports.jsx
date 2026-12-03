@@ -7,6 +7,7 @@ import { communityError, communityReasons } from '../lib/communityWrite.js';
 import { communityIdentity } from '../lib/communityAdapter.js';
 import { useApiResource } from '../lib/useApiResource.js';
 import { dateLabel } from '../lib/orderAdapter.js';
+import { safeHttpsUrl } from '../lib/safeUrl.js';
 import { AdminPageHeader, AdminToolbar, AdminPanel, AdminButton, AdminLink, AdminStatusBadge, AdminDataList, AdminNotice, AdminResourceState, AdminPagination } from '../components/admin/AdminUI';
 import CommunityPostMedia, { CommunityPostContent } from '../components/CommunityPostMedia';
 import CommunityPostActions from '../components/CommunityPostActions';
@@ -59,7 +60,7 @@ function ModerationPanel({ report, onResolved }) {
   }
   return <div className="admin-subsection"><AdminResourceState resource={resource} missing="Bài đã bị xóa hoặc không còn tồn tại." />
     {resource.data && <div className="admin-moderation-post"><h3>Nội dung bài viết</h3><CommunityPostContent post={resource.data} detail /><CommunityPostMedia post={resource.data} /><CommunityPostActions key={resource.data.version} post={resource.data} user={{ role: 'Admin' }} onChanged={() => { resource.reload(); onResolved(); }} /></div>}
-    {!!report.evidenceUrls.length && <div className="admin-evidence-links"><h3>Bằng chứng từ người báo cáo</h3>{report.evidenceUrls.map((url, index) => /^https?:\/\//i.test(url) && <a key={index} href={url} target="_blank" rel="noreferrer">Xem bằng chứng {index + 1}</a>)}</div>}
+    {!!report.evidenceUrls.length && <div className="admin-evidence-links"><h3>Bằng chứng từ người báo cáo</h3>{report.evidenceUrls.map((url, index) => { const safe = safeHttpsUrl(url); return safe && <a key={index} href={safe} target="_blank" rel="noopener noreferrer">Xem bằng chứng {index + 1}</a>; })}</div>}
     {report.status === 'PENDING' && <form onSubmit={resolve} className="admin-form admin-decision"><h3 className="font-semibold">Xử lý báo cáo</h3><fieldset disabled={busy}><label>Quyết định<select value={action} onChange={event => { setAction(event.target.value); setConfirm(false); }}><option value="DISMISS">Bỏ qua báo cáo</option><option value="HIDE_POST">Ẩn bài viết</option></select></label><label>Ghi chú<textarea rows={3} maxLength={2000} value={note} onChange={event => { setNote(event.target.value); setConfirm(false); }} /></label></fieldset>{error && <AdminNotice role="alert" tone="danger">{error}</AdminNotice>}{confirm && <AdminNotice tone="warning">{action === 'HIDE_POST' ? 'Bài viết sẽ được ẩn khỏi cộng đồng.' : 'Báo cáo sẽ được đánh dấu đã bỏ qua.'}</AdminNotice>}<div className="admin-actions"><AdminButton type="submit" variant={confirm && action === 'HIDE_POST' ? 'danger' : 'primary'} disabled={busy || resource.loading || (!resource.data && !(resource.notFound && action === 'DISMISS'))} busy={busy}>{busy ? 'Đang xử lý…' : confirm ? 'Xác nhận quyết định' : 'Tiếp tục'}</AdminButton>{confirm && <AdminButton disabled={busy} onClick={() => setConfirm(false)}>Quay lại</AdminButton>}</div></form>}
   </div>;
 }

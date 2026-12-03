@@ -7,6 +7,7 @@ import UpcomingEvents from './components/UpcomingEvents';
 import AdminWithdrawals from './pages/AdminWithdrawals';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AuthBootstrap from './components/AuthBootstrap';
+import ErrorBoundary from './components/ErrorBoundary';
 import RealtimeBootstrap from './components/RealtimeBootstrap';
 import MainLayout from './components/layout/MainLayout';
 import Home from './pages/Home';
@@ -52,7 +53,7 @@ import Community, { ApiCommunityPostDetail } from './pages/ApiCommunity';
 
 function App() {
   return (
-    <AuthBootstrap><RealtimeBootstrap><BrowserRouter>
+    <ErrorBoundary><AuthBootstrap><RealtimeBootstrap><BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -111,9 +112,11 @@ function App() {
           <Route path="holds/new/:productId" element={<CreatePickup />} />
           <Route path="holds/:id" element={<HoldManagement />} />
           <Route path="chat" element={<Chat />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter></RealtimeBootstrap></AuthBootstrap>
+    </BrowserRouter></RealtimeBootstrap></AuthBootstrap></ErrorBoundary>
   );
 }
 

@@ -11,6 +11,7 @@ import { adminApi } from '../api/adminApi';
 import { getApiError } from '../api/axiosClient';
 import { adaptApplication } from '../lib/userAdapter';
 import { useApiResource } from '../lib/useApiResource';
+import { isPositiveIntId } from '../lib/safeUrl';
 import { AdminPageHeader, AdminPanel, AdminButton, AdminDataList, AdminStatusBadge, AdminNotice, AdminResourceState } from '../components/admin/AdminUI';
 import { formatShopAddress, geocodeShopAddress, geocodingProvider } from '../lib/shopApplicationLocation';
 
@@ -44,10 +45,12 @@ function MediaPreview({ media, label }) {
 export default function AdminShopApplicationDetail() {
   const { id } = useParams();
   const currentUser = useStore(state => state.currentUser);
+  const validId = isPositiveIntId(id);
   const load = useCallback(signal => adminApi.application(id, signal).then(adaptApplication), [id]);
-  const resource = useApiResource(load, currentUser?.role === 'Admin', currentUser?.id);
+  const resource = useApiResource(load, currentUser?.role === 'Admin' && validId, currentUser?.id);
   if (!currentUser) return <Navigate to="/login" replace />;
   if (currentUser.role !== 'Admin') return <Navigate to="/dashboard" replace />;
+  if (!validId) return <div className="admin-page"><AdminPageHeader title="Chi tiết hồ sơ mở shop" back={{ to: '/admin/shop-applications', label: 'Danh sách hồ sơ mở shop' }} /><AdminNotice role="alert" tone="danger">Mã hồ sơ không hợp lệ.</AdminNotice></div>;
   if (!resource.data) return <div className="admin-page"><AdminPageHeader title="Chi tiết hồ sơ mở shop" back={{ to: '/admin/shop-applications', label: 'Danh sách hồ sơ mở shop' }} /><AdminResourceState resource={resource} missing="Không tìm thấy đơn đăng ký." /></div>;
   return <ApplicationReview key={`${id}-${resource.data.updatedAt || resource.data.createdAt}`} initialApplication={resource.data} onReload={resource.reload} />;
 }
