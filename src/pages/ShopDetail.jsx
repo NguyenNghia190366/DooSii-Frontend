@@ -7,6 +7,7 @@ import { ArrowLeft, MapPin } from 'lucide-react';
 import { shopApi } from '../api/shopApi';
 import { adaptShop, hasShopLocation } from '../lib/shopAdapter';
 import { useApiResource } from '../lib/useApiResource';
+import { isPositiveIntId } from '../lib/safeUrl';
 import { formatShopAddress } from '../lib/shopApplicationLocation';
 import ApiResourceState from '../components/ApiResourceState';
 import UserAvatar from '../components/UserAvatar';
@@ -16,12 +17,17 @@ import ChatShopLink from '../components/ChatShopLink';
 
 export default function ShopDetail() {
   const { shopId } = useParams();
+  const validId = isPositiveIntId(shopId);
   const load = useCallback(signal => shopApi.detail(shopId, signal).then(adaptShop), [shopId]);
-  const resource = useApiResource(load);
+  const resource = useApiResource(load, validId);
   const shop = resource.data;
   const [params, setParams] = useSearchParams();
   const tab = ['info', 'reviews', 'events', 'groups', 'spot'].includes(params.get('tab')) ? params.get('tab') : 'products';
   const setTab = value => setParams(previous => { const next = new URLSearchParams(previous); next.set('tab', value); return next; });
+  if (!validId) return <div className="mx-auto max-w-5xl space-y-4 py-8">
+    <Link to="/map" className="font-semibold text-indigo-600">Quay lại bản đồ</Link>
+    <p role="alert" className="rounded-xl bg-amber-50 p-4 text-amber-900">Mã shop không hợp lệ.</p>
+  </div>;
   if (!shop) return <div className="mx-auto max-w-5xl space-y-4 py-8">
     <Link to="/map" className="font-semibold text-indigo-600">Quay lại bản đồ</Link>
     <ApiResourceState resource={resource} missing="Không tìm thấy shop hoặc shop đã ngừng hoạt động." />

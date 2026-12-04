@@ -9,12 +9,14 @@ import { useApiResource } from '../lib/useApiResource';
 import ApiResourceState from '../components/ApiResourceState';
 import ProductMedia from '../components/ProductMedia';
 import { shippingSettingsApi } from '../api/shippingSettingsApi';
+import { isPositiveIntId } from '../lib/safeUrl';
 
 const inputClass = 'mt-2 w-full rounded-xl border px-4 py-3';
 export default function ApiCheckout({ pass = false }) {
   const user = useStore(state => state.currentUser);
   const { productId, postId } = useParams(), id = pass ? postId : productId;
-  if (!user) return <Navigate to="/login" replace state={{ from: pass ? `/community/posts/${id}` : '/dashboard' }} />;
+  if (!user) return <Navigate to="/login" replace state={{ from: pass && isPositiveIntId(id) ? `/community/posts/${id}` : '/dashboard' }} />;
+  if (!isPositiveIntId(id)) return <div className="mx-auto max-w-3xl space-y-4 py-8"><Link to={pass ? '/community' : '/discover'} className="font-semibold text-indigo-600">Quay lại</Link><p role="alert" className="rounded-xl bg-amber-50 p-4 text-amber-900">Mã sản phẩm không hợp lệ.</p></div>;
   return <CheckoutForm key={`${user.id}-${id}-${pass}`} user={user} id={id} pass={pass} />;
 }
 function CheckoutForm({ user, id, pass }) {

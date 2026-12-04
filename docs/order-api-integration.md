@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone:** Hệ thống đơn hàng hiện đã mở rộng phí ship theo shop/tỉnh (shippingSettingsApi.js), đơn PASS, COD, Return & Refund/Payout. Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # B3: checkout, đơn hàng và thanh toán qua Axios
 
 Luồng này áp dụng cho sản phẩm shop có ID số từ BE, mỗi Product tương ứng một món. Các bài Pass/sản phẩm local và giữ đồ tại shop theo giờ chưa nối trong B3.

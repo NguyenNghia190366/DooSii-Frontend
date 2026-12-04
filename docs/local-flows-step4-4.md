@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Step 4.4):** Cả /holds (Pickup API) và /admin/seller-verifications (ApiAdminPassVerifications.jsx + passVerificationApi.js) đều đã chuyển sang API thật. Xem [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # 4.4 — Đánh giá shop và dọn prototype local
 
 ## Luồng hiện tại

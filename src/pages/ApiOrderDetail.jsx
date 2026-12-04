@@ -18,11 +18,13 @@ import OrderDeliveryIssue from '../components/OrderDeliveryIssue';
 import OrderShipment from '../components/OrderShipment';
 import OrderShippingForm from '../components/OrderShippingForm';
 import { canReviewOrder } from '../lib/storeReview';
+import { isPositiveIntId } from '../lib/safeUrl';
 
 export default function ApiOrderDetail() {
   const { id } = useParams();
   const user = useStore(state => state.currentUser);
   if (!user) return <Navigate to="/login" replace />;
+  if (!isPositiveIntId(id)) return <div className="space-y-4"><Link to="/orders" className="font-semibold text-indigo-600">Về đơn hàng</Link><p role="alert" className="rounded-xl bg-amber-50 p-4 text-amber-900">Mã đơn hàng không hợp lệ.</p></div>;
   return <OrderDetail key={`${user.id}-${id}`} user={user} id={id} />;
 }
 function OrderDetail({ user, id }) {

@@ -6,6 +6,7 @@ import { tokenStorage } from '../api/tokenStorage';
 import { getApiError } from '../api/axiosClient';
 import { relocationReviewPayload, relocationStatus } from '../lib/shopRelocationRequest';
 import { useApiResource } from '../lib/useApiResource';
+import { isPositiveIntId } from '../lib/safeUrl';
 import { AdminPageHeader, AdminPanel, AdminButton, AdminDataList, AdminStatusBadge, AdminNotice, AdminResourceState } from '../components/admin/AdminUI';
 import RelocationReviewMap from '../components/RelocationReviewMap';
 
@@ -15,6 +16,7 @@ export default function AdminShopRelocationDetail() {
   const { id } = useParams();
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'Admin') return <Navigate to="/dashboard" replace />;
+  if (!isPositiveIntId(id)) return <div className="admin-page"><AdminPageHeader title="Chi tiết yêu cầu đổi vị trí" eyebrow="Hồ sơ và xét duyệt" back={{ to: '/admin/shop-relocations', label: 'Danh sách yêu cầu đổi vị trí' }} /><AdminNotice role="alert" tone="danger">Mã yêu cầu không hợp lệ.</AdminNotice></div>;
   return <Detail key={`${user.id}:${tokenStorage.epoch()}:${id}`} id={id} />;
 }
 function Detail({ id }) {

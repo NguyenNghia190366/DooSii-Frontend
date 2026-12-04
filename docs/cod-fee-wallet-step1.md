@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Superseded by Unified Wallet:** Route /cod-fee-wallet hiện redirect sang /wallet#cod-fee-top-up (CodFeeWallet.jsx). Xem [unified-wallet-b5.md](./unified-wallet-b5.md) và [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # Ví phí COD — bước 1
 
 Ngày: 09/11/2026. Phạm vi: sổ giao dịch riêng, API đọc số dư/lịch sử, giao diện shop. Chưa triển khai nạp tiền PayOS, giữ phí khi tạo đơn, tự thu phí, tự hoàn số dư hay chuyển tiền giữa hai ví.

@@ -4,6 +4,7 @@ import { getApiError } from '../api/axiosClient';
 import { tokenStorage } from '../api/tokenStorage';
 import { useApiResource } from '../lib/useApiResource';
 import { dateLabel } from '../lib/orderAdapter';
+import { safeHttpsUrl } from '../lib/safeUrl';
 
 const labels = { FAILED: 'Giao thất bại · chờ xử lý', RETRYING: 'Đang thử giao lại', RETURNING: 'Hàng đang hoàn về', RETURNED: 'Người bán đã nhận hàng hoàn', DELIVERED: 'Đã ghi nhận giao thành công' };
 const eventLabels = { fail: 'Người bán báo giao thất bại', retry: 'Người bán ghi nhận giao lại', return: 'Người bán ghi nhận hoàn hàng về', receive: 'Người bán xác nhận đã nhận lại hàng', delivered: 'Người bán xác nhận giao thành công' };
@@ -20,17 +21,24 @@ export default function OrderDeliveryIssue({ order, user, onStatus, onChanged })
   const canFail = seller && order.status === 'COD_IN_TRANSIT' && (!issue || issue.status === 'RETRYING') && !resource.loading && !resource.error;
   async function submit(event) {
     event.preventDefault(); if (pending.current) return;
+    const trimmedUrl = url.trim();
+    const validatedUrl = trimmedUrl ? safeHttpsUrl(trimmedUrl) : '';
+    if (trimmedUrl && !validatedUrl) {
+      setError('Liên kết bằng chứng phải là URL https:// hợp lệ (tối đa 500 ký tự).');
+      return;
+    }
     pending.current = true; setBusy(true); setError(''); const epoch = tokenStorage.epoch();
     try {
-      await deliveryIssueApi.change(order.id, action, { note, evidenceUrl: url, version: issue?.version || order.version }, { sessionEpoch: epoch });
+      await deliveryIssueApi.change(order.id, action, { note, evidenceUrl: validatedUrl, version: issue?.version || order.version }, { sessionEpoch: epoch });
       if (epoch === tokenStorage.epoch()) { setAction(''); setNote(''); setUrl(''); resource.reload(); onChanged(); }
     } catch (e) { if (epoch === tokenStorage.epoch()) setError(getApiError(e)); }
     finally { pending.current = false; setBusy(false); }
   }
+  const safeIssueEvidenceUrl = safeHttpsUrl(issue?.evidenceUrl);
   return <section className="space-y-3 rounded-2xl border bg-white p-6"><h2 className="text-xl font-bold">Giao thất bại và hoàn hàng</h2>
     {resource.loading && <p>Đang tải thông tin vận chuyển…</p>}{resource.error && <p role="alert">Không thể tải thông tin vận chuyển. <button className="underline" onClick={resource.reload}>Thử lại</button></p>}
     {!resource.loading && !resource.error && !issue && <p>Chưa ghi nhận lần giao thất bại.</p>}
-    {issue && <><p className="font-semibold">{labels[issue.status] || issue.status}</p><p>Lý do gần nhất: {issue.reason}</p><p className="text-sm text-slate-600">Thông tin do người bán ghi nhận, chưa được đơn vị vận chuyển tự xác minh.</p>{issue.evidenceUrl && <a className="text-indigo-700 underline" target="_blank" rel="noreferrer" href={issue.evidenceUrl}>Xem bằng chứng gần nhất</a>}<details><summary>Lịch sử vận chuyển</summary><ul>{issue.events.map((e, index) => <li key={`${e.action}-${index}`}>{dateLabel(e.createdAt)} · {eventLabels[e.action] || e.action}{e.note ? ` · ${e.note}` : ''}{e.evidenceUrl && <> · <a href={e.evidenceUrl} target="_blank" rel="noreferrer" className="underline">Bằng chứng</a></>}</li>)}</ul></details></>}
+    {issue && <><p className="font-semibold">{labels[issue.status] || issue.status}</p><p>Lý do gần nhất: {issue.reason}</p><p className="text-sm text-slate-600">Thông tin do người bán ghi nhận, chưa được đơn vị vận chuyển tự xác minh.</p>{safeIssueEvidenceUrl && <a className="text-indigo-700 underline" target="_blank" rel="noopener noreferrer" href={safeIssueEvidenceUrl}>Xem bằng chứng gần nhất</a>}<details><summary>Lịch sử vận chuyển</summary><ul>{issue.events.map((e, index) => { const safeEventUrl = safeHttpsUrl(e.evidenceUrl); return <li key={`${e.action}-${index}`}>{dateLabel(e.createdAt)} · {eventLabels[e.action] || e.action}{e.note ? ` · ${e.note}` : ''}{safeEventUrl && <> · <a href={safeEventUrl} target="_blank" rel="noopener noreferrer" className="underline">Bằng chứng</a></>}</li>; })}</ul></details></>}
     <div className="flex flex-wrap gap-2">{canFail && <button type="button" className="rounded-xl border px-4 py-2" onClick={() => setAction('fail')}>Báo giao thất bại</button>}{seller && issue?.status === 'FAILED' && <><button type="button" className="rounded-xl border px-4 py-2" onClick={() => setAction('retry')}>Thử giao lại</button><button type="button" className="rounded-xl border px-4 py-2" onClick={() => setAction('return')}>Chuyển hoàn về</button></>}{seller && issue?.status === 'RETURNING' && <button type="button" className="rounded-xl border px-4 py-2" onClick={() => setAction('receive')}>Đã nhận lại hàng hoàn</button>}</div>
     {action && <form onSubmit={submit} className="space-y-3 rounded-xl bg-slate-50 p-4"><h3 className="font-semibold">{{ fail: 'Báo giao thất bại', retry: 'Thử giao lại', return: 'Chuyển hoàn về', receive: 'Xác nhận đã nhận lại hàng' }[action]}</h3>
       {action === 'fail' && <><label className="block">Lý do *<textarea className="w-full rounded-xl border p-2" required maxLength={1000} value={note} onChange={e => setNote(e.target.value)} /></label><label className="block">Liên kết bằng chứng HTTPS (không bắt buộc)<input className="w-full rounded-xl border p-2" type="url" maxLength={500} value={url} onChange={e => setUrl(e.target.value)} /></label><p>Chỉ ghi nhận thông tin từ người bán; không tự động kết luận người mua bom hàng.</p></>}

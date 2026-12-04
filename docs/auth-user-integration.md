@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone:** Toàn bộ Catalog/Order/Chat và trang Quên mật khẩu (/forgot-password) hiện đã tích hợp API đầy đủ. Xem [00-CONTEXT-INDEX.md](./00-CONTEXT-INDEX.md) và [password-recovery.md](./password-recovery.md).
+
 # Auth và User qua Axios
 
 Đã triển khai login/register/me/refresh, cập nhật profile, GET/POST/PUT/DELETE hồ sơ shop và luồng duyệt/tạo/xem shop qua Axios. Chi tiết luồng shop xem [shop-api-integration.md](./shop-api-integration.md). Catalog/order/chat và các chức năng admin khác vẫn dùng luồng hiện tại.

@@ -7,6 +7,7 @@ import { useApiResource } from '../lib/useApiResource';
 import { dateLabel, money, serverDate } from '../lib/orderAdapter';
 import { returnActions, returnEventLabels, returnNextStep } from '../lib/returnProgress';
 import { shippingSettingsApi } from '../api/shippingSettingsApi';
+import { safeHttpsUrl } from '../lib/safeUrl';
 
 const labels = { REQUESTED: 'Chờ người bán phản hồi', APPROVED: 'Đã duyệt · chờ gửi trả', REJECTED: 'Đã từ chối', RETURN_SHIPPED: 'Đang gửi trả', RETURN_RECEIVED: 'Người bán đã nhận hàng', REFUND_PENDING: 'Chờ người mua xác nhận tiền', REFUND_COMPLETED: 'Đã xác nhận hoàn tiền', ADMIN_REVIEW: 'Admin đang xem xét' };
 const field = 'w-full rounded-xl border px-3 py-2';
@@ -34,10 +35,22 @@ export default function OrderReturn({ order, user, onChanged = () => {} }) {
   const deadline = serverDate(order.deliveredAt)?.getTime() + (online ? 24 : 48) * 60 * 60 * 1000;
   async function submit(event) {
     event.preventDefault(); if (pending.current) return;
+    let manualEvidenceUrl = '';
+    if (['create', 'refund-proof'].includes(action) && !file) {
+      const trimmedUrl = form.evidenceUrl.trim();
+      if (trimmedUrl) {
+        const validated = safeHttpsUrl(trimmedUrl);
+        if (!validated) {
+          setError('Liên kết bằng chứng phải là URL https:// hợp lệ (tối đa 500 ký tự).');
+          return;
+        }
+        manualEvidenceUrl = validated;
+      }
+    }
     pending.current = true; setBusy(true); setError('');
     const epoch = tokenStorage.epoch();
     try {
-      let evidenceUrl = form.evidenceUrl;
+      let evidenceUrl = manualEvidenceUrl;
       if (['create', 'refund-proof'].includes(action) && file) {
         let result = uploaded.current.get(file);
         if (!result) { result = await uploadImage(file, 'disputes', { sessionEpoch: epoch }); uploaded.current.set(file, result); }
@@ -64,11 +77,11 @@ export default function OrderReturn({ order, user, onChanged = () => {} }) {
     {r?.returnAddress && <section className="rounded-xl border p-3"><h3 className="font-semibold">Nơi nhận hàng trả đã chốt</h3><p>{r.returnRecipientName} · {r.returnPhone}</p><p>{r.returnAddress} · {provinces.data?.find(p => p.code === r.returnProvinceCode)?.name || r.returnProvinceCode}</p><p>Cước gửi trả: {money(r.returnShippingFee)} · {r.shippingFeePayer === 'BUYER' ? 'Người mua' : 'Người bán'} chịu và thanh toán riêng.</p></section>}
     {!r && <p>Đơn {online ? 'online có thể yêu cầu trong 24 giờ sau xác nhận nhận hàng; tiền sẽ đóng băng' : 'COD có thể yêu cầu trong 48 giờ từ ghi nhận giao thành công'}. {deadline ? `Hạn yêu cầu: ${dateLabel(new Date(deadline).toISOString())}.` : ''} Phí trả hàng do bên có lỗi chịu; Admin xử lý bất đồng. Máy chủ sẽ kiểm tra thời hạn khi gửi.</p>}
     {!r && deadlinePassed && buyer && order.paymentMethod === 'COD' && order.status === 'COD_COMPLETED' && <p role="status" className="rounded-xl bg-amber-50 p-3 text-amber-900">Theo thời gian trên thiết bị, đơn đã quá hạn yêu cầu trả hàng. Nếu thời gian không chính xác hoặc cần hỗ trợ, hãy liên hệ DooSii.</p>}
-    {r && <><p className="font-semibold">{online && r.status === 'REFUND_PENDING' ? 'Chờ hoàn qua ngân hàng' : labels[r.status] || r.status}</p><p>Lý do: {r.reason}</p><p>Ngày yêu cầu: {dateLabel(r.createdAt)}</p>{r.sellerNote && <p>Phản hồi người bán: {r.sellerNote}</p>}{r.adminNote && <p>Phản hồi Admin: {r.adminNote}</p>}{r.refundAmount != null && <p>Số tiền dự kiến hoàn: {money(r.refundAmount)} · Bên chịu phí trả hàng: {r.shippingFeePayer === 'BUYER' ? 'Người mua' : 'Người bán'}</p>}{r.returnTrackingCode && <p>Vận đơn trả: {r.returnCarrier} · {r.returnTrackingCode}</p>}{r.refundEvidenceUrl && <p><a className="text-indigo-700 underline" href={r.refundEvidenceUrl} target="_blank" rel="noreferrer">Xem bằng chứng hoàn tiền</a></p>}<p className="text-sm text-slate-600">Chỉ xác nhận đã nhận tiền sau khi kiểm tra tài khoản hoặc nhận tiền thực tế.</p></>}
+    {r && <><p className="font-semibold">{online && r.status === 'REFUND_PENDING' ? 'Chờ hoàn qua ngân hàng' : labels[r.status] || r.status}</p><p>Lý do: {r.reason}</p><p>Ngày yêu cầu: {dateLabel(r.createdAt)}</p>{r.sellerNote && <p>Phản hồi người bán: {r.sellerNote}</p>}{r.adminNote && <p>Phản hồi Admin: {r.adminNote}</p>}{r.refundAmount != null && <p>Số tiền dự kiến hoàn: {money(r.refundAmount)} · Bên chịu phí trả hàng: {r.shippingFeePayer === 'BUYER' ? 'Người mua' : 'Người bán'}</p>}{r.returnTrackingCode && <p>Vận đơn trả: {r.returnCarrier} · {r.returnTrackingCode}</p>}{safeHttpsUrl(r.refundEvidenceUrl) && <p><a className="text-indigo-700 underline" href={safeHttpsUrl(r.refundEvidenceUrl)} target="_blank" rel="noopener noreferrer">Xem bằng chứng hoàn tiền</a></p>}<p className="text-sm text-slate-600">Chỉ xác nhận đã nhận tiền sau khi kiểm tra tài khoản hoặc nhận tiền thực tế.</p></>}
     {r && <><p role="status" className="rounded-xl bg-blue-50 p-3 text-blue-900">{returnNextStep(r.status, admin ? 'admin' : buyer ? 'buyer' : 'seller', online)}</p><p className="text-sm text-slate-600">{online ? 'Đơn online hoàn toàn bộ tổng đã thanh toán; phí gửi trả do bên đã chốt tự thanh toán riêng, không tự cộng/trừ vào tiền hoàn. Duyệt hoàn chưa đồng nghĩa đã chuyển tiền.' : 'Trạng thái hoàn tất COD ghi nhận lần giao ban đầu; tiến trình trả/hoàn theo dõi ở đây.'}</p></>}
     {r?.inspectionNote && <p>Tình trạng hàng trả: {r.inspectionNote}</p>}
     {r?.restockDecision && <p>Quyết định: {r.restockDecision === 'RELISTED' ? 'Đã mở lại trạng thái bán' : 'Chưa mở bán lại; người bán có thể quyết định sau'}. Việc hiển thị sản phẩm hoặc bài PASS vẫn theo cài đặt hiện tại.</p>}
-    {evidence.filter(url => typeof url === 'string' && url.startsWith('https://')).map(url => <p key={url}><a className="text-indigo-700 underline" href={url} target="_blank" rel="noreferrer">Xem bằng chứng người mua</a></p>)}
+    {evidence.map(url => safeHttpsUrl(url)).filter(Boolean).map(url => <p key={url}><a className="text-indigo-700 underline" href={url} target="_blank" rel="noopener noreferrer">Xem bằng chứng người mua</a></p>)}
     {r?.events?.length > 0 && <details><summary>Lịch sử xử lý</summary><ul>{r.events.map((event, index) => <li key={`${event.action}-${index}`}>{dateLabel(event.createdAt)} · {returnEventLabels[event.action] || event.action}{event.note ? ` · ${event.note}` : ''}</li>)}</ul></details>}
     <div className="flex flex-wrap gap-2">{actions.map(([key, label]) => <button key={key} type="button" className="rounded-xl border border-indigo-300 px-4 py-2 text-indigo-700" onClick={() => { setAction(key); setError(''); }}>{label}</button>)}</div>
     {action && <form onSubmit={submit} className="space-y-3 rounded-xl bg-slate-50 p-4"><h3 className="font-semibold">{actions.find(([key]) => key === action)?.[1]}</h3>

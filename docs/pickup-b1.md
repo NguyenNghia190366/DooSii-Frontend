@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical Milestone (Pickup B1):** Đặt cọc online (pickupDepositApi.js) đã được triển khai ở các bước B2–B6. Xem [pickup-b6.md](./pickup-b6.md) và [04-FEATURES-AND-APIS.md](./04-FEATURES-AND-APIS.md).
+
 # B1 — Giữ đồ miễn phí, đến shop lấy
 
 Hoàn thiện ngày 10/11/2026. Chưa bật đặt cọc online.
