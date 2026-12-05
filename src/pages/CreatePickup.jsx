@@ -58,7 +58,7 @@ function PickupRequestForm({ user, id }) {
       }
     } finally { lock.current = false; if (valid()) setBusy(false); }
   }
-  return <main className="mx-auto max-w-2xl space-y-5 pb-8">
+  return <div className="mx-auto max-w-2xl space-y-5 pb-8">
     <Link className="font-semibold text-indigo-700" to={`/product/${id}`}>← Về sản phẩm</Link><h1 className="text-3xl font-bold">Giữ để ghé shop</h1>
     <p>Món được giữ tạm khi gửi yêu cầu thành công. Hãy chờ shop duyệt trước khi ghé; hạn nhận là giờ hẹn cộng 30 phút.</p>
     <ApiResourceState resource={resource} missing="Sản phẩm không còn công khai hoặc bạn không thể gửi yêu cầu." />
@@ -77,7 +77,7 @@ function PickupRequestForm({ user, id }) {
       <div className="flex flex-wrap gap-3"><button type="button" disabled={busy} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-50" onClick={submit}>{busy ? 'Đang gửi…' : uncertain ? 'Gửi lại cùng yêu cầu' : 'Xác nhận gửi yêu cầu'}</button><button type="button" disabled={busy} className="rounded-xl border bg-white px-4 py-3" onClick={() => setReview(null)}>Quay lại sửa</button></div></section>}
     {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-red-800">{error}</p>}
     <div className="flex flex-wrap gap-4"><button type="button" disabled={busy || !!review} onClick={resource.reload} className="font-semibold text-indigo-700 disabled:opacity-50">Tải lại thông tin</button><Link to="/holds?view=mine" className="font-semibold text-indigo-700">Lượt giữ của tôi</Link></div>
-  </main>;
+  </div>;
 }
 export function PickupAgreement({ quote }) {
   return <div className="space-y-2 rounded-xl border bg-white p-4"><p>Tổng giá món: <strong>{money(quote.price)}</strong> (đã gồm phí dịch vụ 2,5%). Phí ship: 0đ.</p>
