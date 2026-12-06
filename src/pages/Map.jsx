@@ -35,7 +35,7 @@ const userIcon = L.divIcon({
 });
 
 
-const center = [10.8600, 106.7700];
+const center = [10.7769, 106.7009];
 const routingBaseUrl = import.meta.env.VITE_OSRM_URL ||
   (import.meta.env.DEV ? 'https://router.project-osrm.org' : '');
 
@@ -56,6 +56,7 @@ const MapPage = () => {
   const markerRefs = useRef({});
 
   const mapRef = useRef(null);
+  const hasAutoFittedRef = useRef(false);
   const watchIdRef = useRef(null);
   const watchVersionRef = useRef(0);
   const focusOnNextLocationRef = useRef(!targetShopId && !ownShopOnly);
@@ -235,10 +236,30 @@ const MapPage = () => {
 
   useEffect(() => {
     if (targetShop && hasShopLocation(targetShop)) {
+      hasAutoFittedRef.current = true;
       mapRef.current?.flyTo([targetShop.lat, targetShop.lng], 15);
       markerRefs.current[targetShop.id]?.openPopup();
     }
   }, [targetShop]);
+
+  useEffect(() => {
+    if (hasAutoFittedRef.current || targetShop || userLocation || route || displayedShops.length === 0 || !mapRef.current) return;
+    hasAutoFittedRef.current = true;
+    if (displayedShops.length === 1) {
+      mapRef.current.flyTo([displayedShops[0].lat, displayedShops[0].lng], 15);
+    } else {
+      const bounds = L.latLngBounds(displayedShops.map(shop => [shop.lat, shop.lng]));
+      mapRef.current.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+    }
+  }, [displayedShops, targetShop, userLocation, route]);
+
+  const focusOnShop = (shop) => {
+    if (!hasShopLocation(shop)) return;
+    hasAutoFittedRef.current = true;
+    setSelectedShopId(shop.id);
+    mapRef.current?.flyTo([shop.lat, shop.lng], 16);
+    markerRefs.current[shop.id]?.openPopup();
+  };
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
@@ -264,7 +285,7 @@ const MapPage = () => {
       </div>}
 
       <div className="denim-map-frame glass-card overflow-hidden border-2 border-white/60 relative h-[600px] w-full shadow-2xl rounded-2xl z-0">
-        <MapContainer ref={mapRef} center={center} zoom={14} scrollWheelZoom={true} className="h-full w-full">
+        <MapContainer ref={mapRef} center={center} zoom={13} scrollWheelZoom={true} className="h-full w-full">
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -378,6 +399,37 @@ const MapPage = () => {
         </div>
       )}
 
+
+      {displayedShops.length > 0 && (
+        <section aria-label="Danh sách shop trên bản đồ" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {displayedShops.map((shop) => (
+            <article key={shop.id} className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex items-start gap-3">
+                <UserAvatar src={shop.logoAvatar} name={shop.name} className="h-12 w-12 rounded-full" />
+                <div className="min-w-0">
+                  <h3 className="truncate font-bold text-slate-900">{shop.name}</h3>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">{formatShopAddress(shop.address) || 'Chưa cập nhật địa chỉ'}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => focusOnShop(shop)}
+                  className="flex-1 rounded-xl border border-indigo-200 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
+                >
+                  Xem trên bản đồ
+                </button>
+                <Link
+                  to={`/shop/${encodeURIComponent(shop.id)}`}
+                  className="flex-1 rounded-xl bg-doosii-primary px-3 py-2 text-center text-xs font-semibold text-white hover:bg-doosii-primary/90"
+                >
+                  Xem shop
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
 
     </div>
   );

@@ -58,13 +58,13 @@ export default function ProductCatalog() {
     </form>
     <div className="flex flex-wrap gap-4 rounded-2xl border bg-white p-4">
       <label className="text-sm font-semibold text-slate-700">Danh mục
-        <select value={query.categoryId} disabled={categories.loading || !!categories.error} onChange={event => update({ categoryId: event.target.value })} className="mt-1 block rounded-lg border bg-white px-3 py-2 disabled:opacity-50">
+        <select value={query.categoryId} disabled={categories.loading || !!categories.error} onChange={event => update({ categoryId: event.target.value })} className="mt-1 block min-w-[180px] rounded-lg border bg-white py-2 pl-3 pr-8 disabled:opacity-50">
           <option value="">Tất cả danh mục</option>
           {(categories.data || []).map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
         </select>
       </label>
       <label className="text-sm font-semibold text-slate-700">Sắp xếp
-        <select value={query.sort} onChange={event => update({ sort: event.target.value })} className="mt-1 block rounded-lg border bg-white px-3 py-2">
+        <select value={query.sort} onChange={event => update({ sort: event.target.value })} className="mt-1 block min-w-[160px] rounded-lg border bg-white py-2 pl-3 pr-8">
           <option value="newest">Mới nhất</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option>
         </select>
       </label>
